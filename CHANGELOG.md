@@ -14,6 +14,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- AiKnowledgeBase, AiVoice, AiSpeech, AiTranscript, AiAgent, AiChat and AiMessage resources
 - StrTedRequest and StrTedReversal resources, with their logs
 - StrInternalRequest, StrExternalRequest, StrInstitutionRequest, StrInstitutionReversal and StrJudicialRequest resources, with their logs
 - StrBacenPayment and StrBacenPaymentRequest resources, with their logs
@@ -54,7 +55,6 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ## [0.29.0] - 2026-10-15
 ### Added
 - pixsubscriptionbacenid utility to generate Pix subscription bacenIds
-- AiKnowledgeBase, AiVoice, AiSpeech, AiTranscript, AiAgent, AiChat and AiMessage resources
 - BusinessAccountRequest resource
 - validator_link attribute to IndividualAccountRequest resource
 - complement attribute to IndividualAccountRequest address
@@ -69,7 +69,6 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ### Changed
 - IssuingToken created and updated attributes are parsed as datetime
 - nominal_amount and amount parameters to conditionally required to CreditNotePreview sub-resource
-- starkcore to v0.8.0
 ### Fixed
 - business-rule and enum drift in docstrings across Pix, Issuing and Credit resources
 - Subscription installment_start and installment_end parsing when API returns empty strings

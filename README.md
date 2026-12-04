@@ -1018,9 +1018,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the events posted to your tokenAuthorizationUrl endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 authorization = starkinfra.issuingtoken.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 sendResponse(
@@ -1061,9 +1062,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the events posted to your tokenActivationUrl endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 authorization = starkinfra.issuingtokenactivation.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 ```
 
@@ -1076,9 +1078,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the events posted to your tokenAuthorizationUrl endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 activation = starkinfra.issuingtoken.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 sendResponse(
@@ -1204,9 +1207,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the events posted to your tokenActivationUrl endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 authorization = starkinfra.issuingpurchase.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 sendResponse(  # you should also implement this method
@@ -1655,9 +1659,10 @@ import starkinfra
 
 request = listen()  # this is your handler to listen for authorization requests
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 pix_request = starkinfra.pixrequest.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 print(pix_request)
@@ -1772,9 +1777,10 @@ import starkinfra
 
 request = listen()  # this is your handler to listen for authorization requests
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 reversal = starkinfra.pixreversal.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 print(reversal)
@@ -2720,9 +2726,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the read requests posted to your registered endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 uuid = starkinfra.dynamicbrcode.verify(
     uuid=request.url.get_parameter("uuid"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 ```
 
@@ -2740,9 +2747,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the read requests posted to your registered endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 uuid = starkinfra.dynamicbrcode.verify(
     uuid=request.url.get_parameter("uuid"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 invoice = get_my_invoice(uuid) # you should implement this method to get the information of the BR code from its uuid
@@ -2782,9 +2790,10 @@ import starkinfra
 
 request = listen()  # this is the method you made to get the read requests posted to your registered endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 uuid = starkinfra.dynamicbrcode.verify(
     uuid=request.url.get_parameter("uuid"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 invoice = get_my_invoice(uuid) # you should implement this method to get the information of the BR code from its uuid
@@ -4521,14 +4530,22 @@ print(webhook)
 It's easy to process events delivered to your Webhook endpoint.
 Remember to pass the signature header so the SDK can make sure it was StarkInfra that sent you the event.
 
+In the HTTP/2 protocol, header names always arrive in lowercase
+(RFC 9113 §8.2.1). Therefore, the signature header appears as
+`digital-signature` instead of `Digital-Signature`. When looking it up, do not
+distinguish between uppercase and lowercase letters, as in the example below;
+otherwise, your endpoint may reject valid events for considering the signature
+missing.
+
 ```python
 import starkinfra
 
 request = listen()  # this is the method you made to get the events posted to your webhook endpoint
 
+headers = {key.lower(): value for key, value in request.headers.items()}
 event = starkinfra.event.parse(
     content=request.data.decode("utf-8"),
-    signature=request.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 if "pix-request" in event.subscription:

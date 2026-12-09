@@ -178,6 +178,9 @@ from .merchantcountry.__merchantcountry import MerchantCountry
 from . import cardmethod
 from .cardmethod.__cardmethod import CardMethod
 
+from . import publickey
+from .publickey.__publickey import PublicKey
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

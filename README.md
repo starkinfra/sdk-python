@@ -82,6 +82,7 @@ This SDK version is compatible with the Stark Infra API v2.
         - [Webhook](#create-a-webhook-subscription): Configure your webhook endpoints and subscriptions
         - [WebhookEvents](#process-webhook-events): Manage Webhook events
         - [WebhookEventAttempts](#query-failed-webhook-event-delivery-attempts-information): Query failed webhook event deliveries
+        - [PublicKeys](#query-stark-infra-public-keys): Query the public keys used by Stark Infra to sign its messages
     - [Request](#request): Send a custom request to Stark Bank. This can be used to access features that haven't been mapped yet.
 - [Handling errors](#handling-errors)
 - [Help and Feedback](#help-and-feedback)
@@ -4647,6 +4648,22 @@ import starkinfra
 attempt = starkinfra.event.attempt.get("1616161616161616")
 
 print(attempt)
+```
+
+### Query Stark Infra public keys
+
+Some of our responses, such as webhook messages, are signed with our private key. You can query the
+public keys used to verify these signatures. They are ordered from newest to oldest: the most recent one
+is currently in use by the API, and older ones can be used to verify older messages.
+
+```python
+import starkinfra
+
+publicKeys = starkinfra.publickey.query(limit=1)
+
+for publicKey in publicKeys:
+    print(publicKey.content)
+    print(publicKey.created)
 ```
 
 # request

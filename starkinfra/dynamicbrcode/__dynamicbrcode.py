@@ -249,7 +249,7 @@ def verify(uuid, signature, user=None):
     a stark.exception.InvalidSignatureException will be raised.
     ## Parameters (required):
     - uuid [string]: unique uuid returned when a DynamicBrcode is created. ex: "4e2eab725ddd495f9c98ffd97440702d"
-    - signature [string]: base-64 digital signature received at response header "Digital-Signature"
+    - signature [string]: base-64 digital signature received at response header "digital-signature"
     ## Parameters (optional):
     - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call
     ## Return:

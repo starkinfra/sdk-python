@@ -21,6 +21,6 @@ setup(
     keywords=["stark infra", "starkinfra", "sdk", "open banking", "openbanking", "banking", "open", "stark"],
     version=version,
     install_requires=[
-        "starkcore>=0.9.0",
+        "starkcore>=0.10.0",
     ],
 )

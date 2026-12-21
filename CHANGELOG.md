@@ -24,7 +24,6 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - StrInternalRequestScheduler update
 - STR subscriptions to Event parsing
 - StrStatement csv and chunk downloads
-
 ### Changed
 - Event.log of the typed STR subscriptions and bacen-user-permission-holmes is now their resource Log object instead of a dict: read event.log.request.amount instead of event.log["request"]["amount"] (or .reversal, .payment, .scheduler, .holmes)
 

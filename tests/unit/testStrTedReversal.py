@@ -55,7 +55,7 @@ def exampleReversalKwargs():
     return {
         "amount": 150000,
         "external_id": "my-reversal-1",
-        "end_to_end_id": "STR20220101000000001",
+        "end_to_end_id": "STR20220101000000009",
         "reason": "invalidAccount",
     }
 
@@ -90,7 +90,7 @@ class TestStrTedReversalCreate(TestCase):
         self.assertEqual(loads(sent.call_args.kwargs["data"]), {"reversals": [{
             "amount": 150000,
             "externalId": "my-reversal-1",
-            "endToEndId": "STR20220101000000001",
+            "endToEndId": "STR20220101000000009",
             "reason": "invalidAccount",
             "description": "Wrong account",
             "tags": ["reversals"],

@@ -55,10 +55,10 @@ camelLogFilters = {
 
 def exampleReversalKwargs():
     return {
-        "amount": 150000,
-        "external_id": "my-reversal-1",
-        "end_to_end_id": "STR20220101000000001",
-        "reason": "invalidAccount",
+        "amount": 1000000,
+        "external_id": "my-institution-reversal-1",
+        "end_to_end_id": "STR20220101000000011",
+        "reason": "duplicatedAmount",
     }
 
 
@@ -90,18 +90,18 @@ class TestStrInstitutionReversalCreate(TestCase):
     def test_create_sends_the_documented_body(self):
         response = fakeResponse(fixture(slug, "POST /v2/str-institution-reversal"))
         reversal = StrInstitutionReversal(
-            description="Wrong account",
+            description="Duplicated transfer",
             tags=["reversals"],
             **exampleReversalKwargs()
         )
         with patch("starkcore.utils.rest.post", return_value=response) as sent:
             reversals = starkinfra.strinstitutionreversal.create([reversal], user=self.user)
         self.assertEqual(loads(sent.call_args.kwargs["data"]), {"reversals": [{
-            "amount": 150000,
-            "externalId": "my-reversal-1",
-            "endToEndId": "STR20220101000000001",
-            "reason": "invalidAccount",
-            "description": "Wrong account",
+            "amount": 1000000,
+            "externalId": "my-institution-reversal-1",
+            "endToEndId": "STR20220101000000011",
+            "reason": "duplicatedAmount",
+            "description": "Duplicated transfer",
             "tags": ["reversals"],
         }]})
         self.assertEqual(len(reversals), 1)
@@ -168,8 +168,8 @@ class TestStrInstitutionReversalRead(TestCase):
     def test_get_parses_every_documented_attribute(self):
         body = fixture(slug, "GET /v2/str-institution-reversal/:id")
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(body)) as sent:
-            reversal = starkinfra.strinstitutionreversal.get("6280549418565632", user=self.user)
-        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/6280549418565632")
+            reversal = starkinfra.strinstitutionreversal.get("4876913460117504", user=self.user)
+        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/4876913460117504")
         for key, value in body["reversal"].items():
             if key in ("created", "updated"):
                 continue
@@ -185,12 +185,12 @@ class TestStrInstitutionReversalRead(TestCase):
             reversals, cursor = starkinfra.strinstitutionreversal.page(user=self.user)
         self.assertEqual(endpoint(sent.call_args.kwargs["url"]), resourceUrl)
         self.assertEqual(cursor, "abc")
-        self.assertEqual([reversal.id for reversal in reversals], ["6280549418565632"])
+        self.assertEqual([reversal.id for reversal in reversals], ["4876913460117504"])
 
     def test_read_failures_are_not_input_errors(self):
         with patch("starkcore.utils.rest.get", side_effect=Timeout()):
             with self.assertRaises(UnknownError) as context:
-                starkinfra.strinstitutionreversal.get("6280549418565632", user=self.user)
+                starkinfra.strinstitutionreversal.get("4876913460117504", user=self.user)
         self.assertNotIsInstance(context.exception, InputErrors)
         with patch("starkcore.utils.rest.get", return_value=fakeResponse({}, status=500)):
             with self.assertRaises(InternalServerError) as context:
@@ -200,7 +200,7 @@ class TestStrInstitutionReversalRead(TestCase):
         body = {"errors": [{"code": "invalidPermission", "message": "Permission denied"}]}
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(body, status=400)):
             with self.assertRaises(InputErrors) as context:
-                starkinfra.strinstitutionreversal.log.get("5718398139318272", user=self.user)
+                starkinfra.strinstitutionreversal.log.get("6052271184347136", user=self.user)
         self.assertEqual(context.exception.errors[0].code, "invalidPermission")
 
 
@@ -212,10 +212,10 @@ class TestStrInstitutionReversalLog(TestCase):
     def test_log_get_parses_the_snapshot_into_a_str_institution_reversal(self):
         body = fixture(slug, "GET /v2/str-institution-reversal/log/:id")
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(body)) as sent:
-            log = starkinfra.strinstitutionreversal.log.get("5718398139318272", user=self.user)
-        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/log/5718398139318272")
+            log = starkinfra.strinstitutionreversal.log.get("6052271184347136", user=self.user)
+        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/log/6052271184347136")
         self.assertIsInstance(log.reversal, StrInstitutionReversal)
-        self.assertEqual(log.reversal.external_id, "my-reversal-1")
+        self.assertEqual(log.reversal.external_id, "my-institution-reversal-1")
         self.assertEqual(log.type, "success")
         self.assertEqual(log.errors, [])
         self.assertEqual(log.created, datetime(2022, 1, 1, 0, 0, 2))
@@ -225,8 +225,8 @@ class TestStrInstitutionReversalLog(TestCase):
         body["log"]["type"] = "failed"
         body["log"]["errors"] = [{"code": "invalidAccountNumber", "message": "Account number does not exist"}]
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(body)) as sent:
-            log = starkinfra.strinstitutionreversal.log.get("5718398139318272", user=self.user)
-        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/log/5718398139318272")
+            log = starkinfra.strinstitutionreversal.log.get("6052271184347136", user=self.user)
+        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/log/6052271184347136")
         self.assertEqual(log.type, "failed")
         self.assertEqual(log.errors, [{"code": "invalidAccountNumber", "message": "Account number does not exist"}])
         self.assertEqual(log.errors[0]["code"], "invalidAccountNumber")

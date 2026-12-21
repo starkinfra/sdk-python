@@ -1,7 +1,6 @@
 import starkinfra
 from gzip import compress
 from json import loads
-from zoneinfo import ZoneInfo
 from datetime import date, datetime, timedelta, timezone
 from requests import Timeout
 from unittest import TestCase, main
@@ -29,8 +28,6 @@ attributeParameters = [
 ]
 
 filters = {"limit": 10}
-
-dateMessage = "after and before must be date-times, not dates"
 
 
 def _createdBody(**window):
@@ -80,145 +77,77 @@ class TestStrStatementCreate(TestCase):
         self.assertEqual(created.status, "created")
         self.assertEqual(created.id, "9902000000000001")
 
-    def test_create_converts_an_aware_window_to_utc(self):
-        body = _createdBody(
-            after=datetime(2022, 1, 1, 21, 0, tzinfo=ZoneInfo("America/Sao_Paulo")),
-            before=datetime(2022, 1, 2, 0, 0, tzinfo=timezone(timedelta(hours=-3))),
-        )
-        self.assertEqual(body["after"], "2022-01-02T00:00:00+00:00")
-        self.assertEqual(body["before"], "2022-01-02T03:00:00+00:00")
-
-    def test_create_converts_a_dict_window_to_utc(self):
+    def test_create_accepts_a_dictionary(self):
         response = fakeResponse(fixture(slug, "POST /v2/str-statement"))
-        statement = {
-            "type": "settlement",
-            "after": datetime(2022, 1, 1, 21, 0, tzinfo=ZoneInfo("America/Sao_Paulo")),
-            "before": "2022-01-02T02:59:59+00:00",
-        }
+        statement = {"type": "settlement", "after": datetime(2022, 1, 1), "before": "2022-01-01T23:59:59+00:00"}
         with patch("starkcore.utils.rest.post", return_value=response) as sent:
             created = starkinfra.strstatement.create(statement, user=self.user)
         self.assertEqual(loads(sent.call_args.kwargs["data"]), {
             "type": "settlement",
-            "after": "2022-01-02T00:00:00+00:00",
-            "before": "2022-01-02T02:59:59+00:00",
+            "after": "2022-01-01T00:00:00+00:00",
+            "before": "2022-01-01T23:59:59+00:00",
         })
         self.assertIsInstance(created, StrStatement)
-
-    def test_create_rejects_a_dict_with_a_date_window(self):
-        statement = {"type": "settlement", "after": date(2022, 1, 1), "before": "2022-01-01T23:59:59+00:00"}
-        with patch("starkcore.utils.rest.post") as sent:
-            with self.assertRaises(ValueError) as context:
-                starkinfra.strstatement.create(statement, user=self.user)
-        self.assertEqual(str(context.exception), dateMessage)
-        sent.assert_not_called()
-
-    def test_create_converts_a_window_assigned_after_construction(self):
-        response = fakeResponse(fixture(slug, "POST /v2/str-statement"))
-        statement = StrStatement(type="settlement", after=datetime(2022, 1, 1), before=datetime(2022, 1, 1, 23, 59, 59))
-        statement.after = datetime(2022, 1, 1, 21, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
-        statement.before = "2022-01-02T02:59:59+00:00"
-        with patch("starkcore.utils.rest.post", return_value=response) as sent:
-            starkinfra.strstatement.create(statement, user=self.user)
-        self.assertEqual(loads(sent.call_args.kwargs["data"]), {
-            "type": "settlement",
-            "after": "2022-01-02T00:00:00+00:00",
-            "before": "2022-01-02T02:59:59+00:00",
-        })
-
-    def test_create_rejects_a_window_assigned_after_construction(self):
-        cases = [
-            ("after", date(2022, 1, 1), ValueError, dateMessage),
-            ("before", "2022-01-01", ValueError, dateMessage),
-            ("after", "2022-01-01T00:00:00-03:00", RuntimeError, "invalid datetime string 2022-01-01T00:00:00-03:00"),
-        ]
-        for field, value, error, message in cases:
-            with self.subTest(field=field, value=value):
-                statement = StrStatement(
-                    type="settlement",
-                    after=datetime(2022, 1, 1),
-                    before=datetime(2022, 1, 1, 23, 59, 59),
-                )
-                setattr(statement, field, value)
-                with patch("starkcore.utils.rest.post") as sent:
-                    with self.assertRaises(error) as context:
-                        starkinfra.strstatement.create(statement, user=self.user)
-                self.assertEqual(str(context.exception), message)
-                sent.assert_not_called()
 
     def test_create_sends_only_the_request_fields_of_a_fetched_statement(self):
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(fixture(slug, "GET /v2/str-statement/:id"))):
             fetched = starkinfra.strstatement.get("9902000000000001", user=self.user)
-        fetched.before = datetime(2022, 1, 1, 23, 0, tzinfo=timezone(timedelta(hours=-3)))
-        response = fakeResponse(fixture(slug, "POST /v2/str-statement"))
-        with patch("starkcore.utils.rest.post", return_value=response) as sent:
-            starkinfra.strstatement.create(fetched, user=self.user)
-        self.assertEqual(loads(sent.call_args.kwargs["data"]), {
+        fetchedDictionary = {
             "type": "settlement",
             "after": "2022-01-01T00:00:00+00:00",
-            "before": "2022-01-02T02:00:00+00:00",
-        })
-
-    def test_create_rejects_a_missing_window(self):
-        body = fixture(slug, "GET /v2/str-statement/:id")
-        body["statement"]["after"] = body["statement"]["before"] = None
-        with patch("starkcore.utils.rest.get", return_value=fakeResponse(body)):
-            fetched = starkinfra.strstatement.get("9902000000000001", user=self.user)
-        assigned = StrStatement(type="settlement", after=datetime(2022, 1, 1), before=datetime(2022, 1, 1, 23, 59, 59))
-        assigned.before = None
-        built = StrStatement(type="settlement", after=None, before=None)
-        for statement in (fetched, assigned, built, {"type": "settlement", "after": None, "before": None}):
-            with self.subTest(statement=statement):
-                with patch("starkcore.utils.rest.post") as sent:
-                    with self.assertRaises(ValueError) as context:
-                        starkinfra.strstatement.create(statement, user=self.user)
-                self.assertEqual(str(context.exception), "after and before are required")
-                sent.assert_not_called()
-
-    def test_create_leaves_the_callers_statement_unchanged(self):
-        response = fakeResponse(fixture(slug, "POST /v2/str-statement"))
-        after = datetime(2022, 1, 1, 21, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
-        statement = StrStatement(type="settlement", after=datetime(2022, 1, 1), before=datetime(2022, 1, 1, 23, 59, 59))
-        statement.after = after
-        with patch("starkcore.utils.rest.post", return_value=response):
-            starkinfra.strstatement.create(statement, user=self.user)
-        self.assertIs(statement.after, after)
-
-    def test_create_keeps_the_time_of_a_datetime_subclass(self):
-        class Moment(datetime):
-            pass
-
-        body = _createdBody(after=Moment(2022, 1, 1, 10, 30, 5), before=Moment(2022, 1, 1, 23, 59, 59))
-        self.assertEqual(body["after"], "2022-01-01T10:30:05+00:00")
-        self.assertEqual(body["before"], "2022-01-01T23:59:59+00:00")
-
-    def test_create_rejects_a_date_only_window(self):
-        for value in (date(2022, 1, 1), "2022-01-01"):
-            with patch("starkcore.utils.rest.post") as sent:
-                with self.assertRaises(ValueError) as context:
-                    StrStatement(type="electronic", after=value, before="2022-01-01T23:59:59+00:00")
-            self.assertEqual(str(context.exception), dateMessage)
-            sent.assert_not_called()
-        with patch("starkcore.utils.rest.post") as sent:
-            with self.assertRaises(ValueError) as context:
-                StrStatement(type="electronic", after="2022-01-01T00:00:00+00:00", before=date(2022, 1, 1))
-        self.assertEqual(str(context.exception), dateMessage)
-        sent.assert_not_called()
-
-    def test_create_rejects_a_window_string_with_another_offset(self):
-        with patch("starkcore.utils.rest.post") as sent:
-            with self.assertRaises(RuntimeError):
-                StrStatement(type="electronic", after="2022-01-01T00:00:00-03:00", before="2022-01-01T23:59:59+00:00")
-        sent.assert_not_called()
-
-    def test_create_rejects_a_window_that_is_not_a_date_time(self):
-        for value in (1640995200, "not a date", b"2022-01-01T00:00:00+00:00"):
-            with self.assertRaises(RuntimeError):
-                StrStatement(type="electronic", after=value, before="2022-01-01T23:59:59+00:00")
+            "before": "2022-01-01T23:59:59+00:00",
+            "id": "9902000000000001",
+            "status": "success",
+            "initial_balance": 199998765432,
+            "chunk_count": 3,
+        }
+        for name, statement in (("object", fetched), ("dictionary", fetchedDictionary)):
+            with self.subTest(statement=name):
+                response = fakeResponse(fixture(slug, "POST /v2/str-statement"))
+                with patch("starkcore.utils.rest.post", return_value=response) as sent:
+                    starkinfra.strstatement.create(statement, user=self.user)
+                self.assertEqual(loads(sent.call_args.kwargs["data"]), {
+                    "type": "settlement",
+                    "after": "2022-01-01T00:00:00+00:00",
+                    "before": "2022-01-01T23:59:59+00:00",
+                })
+        self.assertEqual(fetched.id, "9902000000000001")
+        self.assertEqual(fetched.status, "success")
 
     def test_create_parses_fractional_second_strings(self):
         body = _createdBody(after="2022-01-01T00:00:00.000000+00:00", before="2022-01-01T23:59:59.000000+00:00")
         self.assertEqual(body["after"], "2022-01-01T00:00:00+00:00")
         self.assertEqual(body["before"], "2022-01-01T23:59:59+00:00")
+
+    def test_create_leaves_the_window_rules_to_the_api(self):
+        # The SDK sends the window as given and the API answers; its error codes for these cases are not in a
+        # published catalog, so the code below is a placeholder that pins only how the answer reaches the caller.
+        apiError = {"errors": [{"code": "apiErrorCode", "message": "message from the API"}]}
+        cases = [
+            (
+                "two movement dates",
+                StrStatement(type="settlement", after=datetime(2022, 1, 1), before=datetime(2022, 1, 2, 12, 0, 0)),
+                {"type": "settlement", "after": "2022-01-01T00:00:00+00:00", "before": "2022-01-02T12:00:00+00:00"},
+            ),
+            (
+                "missing window",
+                StrStatement(type="settlement", after=None, before=None),
+                {"type": "settlement"},
+            ),
+            (
+                "dates instead of date-times",
+                StrStatement(type="settlement", after=date(2022, 1, 1), before=date(2022, 1, 1)),
+                {"type": "settlement", "after": "2022-01-01T00:00:00+00:00", "before": "2022-01-01T00:00:00+00:00"},
+            ),
+        ]
+        for name, statement, body in cases:
+            with self.subTest(case=name):
+                with patch("starkcore.utils.rest.post", return_value=fakeResponse(apiError, status=400)) as sent:
+                    with self.assertRaises(InputErrors) as context:
+                        starkinfra.strstatement.create(statement, user=self.user)
+                sent.assert_called_once()
+                self.assertEqual(loads(sent.call_args.kwargs["data"]), body)
+                self.assertEqual(context.exception.errors[0].code, "apiErrorCode")
 
     def test_create_failures_are_not_input_errors(self):
         statement = StrStatement(type="electronic", after=datetime(2022, 1, 1), before=datetime(2022, 1, 1, 23, 59, 59))
@@ -239,6 +168,25 @@ class TestStrStatementCreate(TestCase):
             with self.assertRaises(InputErrors) as context:
                 starkinfra.strstatement.create(statement, user=self.user)
         self.assertEqual(context.exception.errors[0].code, "statementRangeNotSameDay")
+
+
+class TestStrStatementCoreTimezone(TestCase):
+    # starkcore writes every datetime with a +00:00 offset without converting its timezone, and parses only +00:00
+    # strings. The docstring tells callers to pass UTC; these tests change together with it when the core converts.
+
+    def test_an_aware_datetime_is_sent_without_timezone_conversion(self):
+        body = _createdBody(
+            after=datetime(2022, 1, 1, 21, 0, 0, tzinfo=timezone(timedelta(hours=-3))),
+            before=datetime(2022, 1, 1, 23, 59, 59, tzinfo=timezone(timedelta(hours=-3))),
+        )
+        self.assertEqual(body["after"], "2022-01-01T21:00:00+00:00")
+        self.assertEqual(body["before"], "2022-01-01T23:59:59+00:00")
+
+    def test_a_string_with_another_offset_is_refused_by_the_core(self):
+        with patch("starkcore.utils.rest.post") as sent:
+            with self.assertRaises(RuntimeError):
+                StrStatement(type="electronic", after="2022-01-01T00:00:00-03:00", before="2022-01-01T23:59:59+00:00")
+        sent.assert_not_called()
 
 
 class TestStrStatementRead(TestCase):

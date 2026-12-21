@@ -4160,9 +4160,9 @@ print(notification)
 
 You can request the statement of one of your treasury accounts at the BCB over a time window.
 It is created with status "created" and filled asynchronously as STR returns its chunks.
-The window is made of date-times, not dates, and both ends must fall on the same movement date and not be in the future.
-A naive datetime is read as UTC and an aware one is converted to UTC. A date, or a string with only a date, raises a ValueError.
-A string must be in UTC ("2022-01-01T23:59:59+00:00"); one with another offset raises a RuntimeError.
+Both ends of the window must fall on the same movement date and not be in the future; the API checks these rules and returns an error otherwise.
+The window is sent as UTC with second precision and its timezone is not converted, so pass naive datetimes in UTC or convert aware ones to UTC first.
+A string must use the +00:00 offset ("2022-01-01T23:59:59+00:00").
 
 ```python
 import starkinfra

@@ -5,7 +5,7 @@ from starkcore.utils.checks import check_datetime, check_date
 
 class StrTedRequest(Resource):
     """# StrTedRequest object
-    An STR TED Request is an Electronic Transfer Available (TED) sent to or received from another STR participant.
+    An STR TED Request is a TED sent to or received from another STR participant.
     Outbound requests are created with status "created" and queued for delivery to STR. Follow their progress through the logs.
     When you initialize a StrTedRequest, the entity will not be automatically
     created in the Stark Infra API. The 'create' function sends the objects

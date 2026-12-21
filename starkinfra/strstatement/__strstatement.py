@@ -1,7 +1,6 @@
-from datetime import date, datetime
 from ..utils import rest
 from starkcore.utils.resource import Resource
-from starkcore.utils.checks import check_datetime, check_datetime_string
+from starkcore.utils.checks import check_datetime
 
 
 class StrStatement(Resource):
@@ -14,8 +13,8 @@ class StrStatement(Resource):
     to the Stark Infra API and returns the created object.
     ## Parameters (required):
     - type [string]: treasury account to be reported. Options: "settlement", "electronic"
-    - after [datetime.datetime or string]: start of the window, in ISO 8601. It must be a date-time on the same day as before and not in the future. A naive datetime is read as UTC and an aware one is converted to UTC. Dates are rejected. Strings must use the +00:00 offset. Sent with second precision. ex: datetime.datetime(2022, 1, 1, 0, 0, 0)
-    - before [datetime.datetime or string]: end of the window, in ISO 8601. It must be a date-time on the same day as after and not in the future. A naive datetime is read as UTC and an aware one is converted to UTC. Dates are rejected. Strings must use the +00:00 offset. Sent with second precision. ex: datetime.datetime(2022, 1, 1, 23, 59, 59)
+    - after [datetime.datetime or string]: start of the window, in ISO 8601. It must be on the same movement date as before and not in the future. Sent as UTC with second precision and no timezone conversion: pass a naive datetime in UTC, or convert an aware one to UTC first. Strings must use the +00:00 offset. ex: datetime.datetime(2022, 1, 1, 0, 0, 0)
+    - before [datetime.datetime or string]: end of the window, in ISO 8601. It must be on the same movement date as after and not in the future. Sent as UTC with second precision and no timezone conversion: pass a naive datetime in UTC, or convert an aware one to UTC first. Strings must use the +00:00 offset. ex: datetime.datetime(2022, 1, 1, 23, 59, 59)
     ## Attributes (return-only):
     - id [string]: unique id of the statement. ex: "9902000000000001"
     - status [string]: current status of the statement. Options: "created", "processing", "success", "failed"
@@ -32,8 +31,8 @@ class StrStatement(Resource):
         Resource.__init__(self, id=id)
 
         self.type = type
-        self.after = _check_window(after)
-        self.before = _check_window(before)
+        self.after = check_datetime(after)
+        self.before = check_datetime(before)
         self.status = status
         self.initial_balance = initial_balance
         self.final_balance = final_balance
@@ -49,9 +48,8 @@ _resource = {"class": StrStatement, "name": "StrStatement"}
 def create(statement, user=None):
     """# Create a StrStatement
     Ask STR for the statement of one treasury account over a time window.
-    The SDK requires the window and converts and checks its format right before sending it, including values
-    assigned after the StrStatement was built, and never changes the object you pass; the API checks the
-    same-day and future rules.
+    The API checks the window and returns an error when it is missing, is not on a single movement date or is in the future.
+    Only type, after and before are sent: a statement read from the API can be passed back, and its return-only fields are dropped.
     ## Parameters (required):
     - statement [StrStatement object or dictionary]: StrStatement object (type, after, before) to be created in the API.
     ## Parameters (optional):
@@ -60,11 +58,8 @@ def create(statement, user=None):
     - StrStatement object with updated attributes
     """
     statement = StrStatement(**statement) if isinstance(statement, dict) else statement
-    # rebuilt from its request fields (type, after, before) so a window assigned after construction is checked and
-    # converted, and return-only fields are not sent
+    # rebuilt from its creation fields so return-only fields are not sent
     statement = StrStatement(type=statement.type, after=statement.after, before=statement.before)
-    if statement.after is None or statement.before is None:
-        raise ValueError("after and before are required")
     return rest.post_single(resource=_resource, entity=statement, user=user)
 
 
@@ -140,21 +135,3 @@ def chunk(id, number, user=None):
         sub_resource_name="chunk/{number}".format(number=number),
         user=user,
     )
-
-
-def _check_window(value):
-    # starkcore sends every datetime as UTC without converting it, and a date as midnight: both would
-    # silently move the window, so an aware value is converted here and a date is rejected.
-    if value is None:
-        return None
-    if isinstance(value, datetime):
-        offset = value.utcoffset()
-        utc = value if offset is None else value.replace(tzinfo=None) - offset
-        return datetime.combine(utc.date(), utc.time())
-    if isinstance(value, date):
-        window, kind = value, date
-    else:
-        window, kind = check_datetime_string(value)
-    if kind == date:
-        raise ValueError("after and before must be date-times, not dates")
-    return window

@@ -1,0 +1,13 @@
+{
+    "GET /v2/str-institution": {
+        "cursor": null,
+        "institutions": [
+            {
+                "code": "341",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "ispb": "60701190",
+                "name": "ITAÚ UNIBANCO S.A."
+            }
+        ]
+    }
+}

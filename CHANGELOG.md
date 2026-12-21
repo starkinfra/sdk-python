@@ -20,6 +20,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - StrBalance and StrNotification resources
 - StrStatement resource
 - StrInternalRequestScheduler and BacenUserPermissionHolmes resources, with their logs
+- StrInstitution resource
 - STR subscriptions to Event parsing
 
 ### Changed

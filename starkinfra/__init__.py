@@ -224,6 +224,9 @@ from .strinternalrequestscheduler.__strinternalrequestscheduler import StrIntern
 from . import bacenuserpermissionholmes
 from .bacenuserpermissionholmes.__bacenuserpermissionholmes import BacenUserPermissionHolmes
 
+from . import strinstitution
+from .strinstitution.__strinstitution import StrInstitution
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

@@ -8,7 +8,7 @@ class StrStatement(Resource):
     """# StrStatement object
     An STR Statement is the statement of one of your treasury accounts at the BCB for a given movement date.
     It is created with status "created" and filled asynchronously as STR returns its chunks.
-    Once it reaches "success", its CSV can be downloaded through the API. This SDK does not download it yet.
+    Once it reaches "success", download it with csv or chunk.
     When you initialize a StrStatement, the entity will not be automatically
     created in the Stark Infra API. The 'create' function sends the object
     to the Stark Infra API and returns the created object.
@@ -106,6 +106,40 @@ def page(cursor=None, limit=None, user=None):
     - cursor to retrieve the next page of StrStatement objects
     """
     return rest.get_page(resource=_resource, cursor=cursor, limit=limit, user=user)
+
+
+def csv(id, user=None):
+    """# Download a StrStatement as .csv
+    Get every chunk of a StrStatement concatenated into a single gzipped CSV attachment. The header row of each chunk after the first is stripped.
+    The StrStatement must have reached status "success". The bytes are returned exactly as received.
+    ## Parameters (required):
+    - id [string]: object unique id. ex: "9902000000000001"
+    ## Parameters (optional):
+    - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call.
+    ## Return:
+    - bytes of the StrStatement as a .csv file, gzip-compressed unless the HTTP client already decoded it, exactly as received
+    """
+    return rest.get_content(resource=_resource, id=id, sub_resource_name="csv", user=user)
+
+
+def chunk(id, number, user=None):
+    """# Download one chunk of a StrStatement
+    Get a single gzipped chunk of a StrStatement. Chunks are numbered from 1 up to the StrStatement's chunk_count.
+    The StrStatement must have reached status "success". The bytes are returned exactly as received.
+    ## Parameters (required):
+    - id [string]: object unique id. ex: "9902000000000001"
+    - number [integer]: chunk number, from 1 up to the StrStatement's chunk_count. ex: 1
+    ## Parameters (optional):
+    - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call.
+    ## Return:
+    - bytes of one chunk of the StrStatement in .csv format, gzip-compressed unless the HTTP client already decoded it, exactly as received
+    """
+    return rest.get_content(
+        resource=_resource,
+        id=id,
+        sub_resource_name="chunk/{number}".format(number=number),
+        user=user,
+    )
 
 
 def _check_window(value):

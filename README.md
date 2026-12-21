@@ -4206,6 +4206,41 @@ statement = starkinfra.strstatement.get("9902000000000001")
 print(statement)
 ```
 
+### Get a StrStatement CSV
+
+Once the statement is in status "success", get all of its chunks concatenated into a single gzipped CSV attachment using its id.
+The SDK returns the bytes exactly as received: gzip data, or plain CSV if your HTTP client already decoded a `Content-Encoding: gzip` response.
+Check the first two bytes (`1f 8b`) before decompressing:
+
+```python
+import gzip
+import starkinfra
+
+content = starkinfra.strstatement.csv("9902000000000001")
+if content[:2] == b"\x1f\x8b":
+    content = gzip.decompress(content)
+
+with open("statement.csv", "wb") as file:
+    file.write(content)
+```
+
+### Get a StrStatement chunk
+
+The statement must be in status "success". Its chunks are numbered from 1 up to its `chunk_count`.
+To get a single chunk, run:
+
+```python
+import gzip
+import starkinfra
+
+content = starkinfra.strstatement.chunk("9902000000000001", 1)
+if content[:2] == b"\x1f\x8b":
+    content = gzip.decompress(content)
+
+with open("statement-chunk-1.csv", "wb") as file:
+    file.write(content)
+```
+
 ### Create a StrInternalRequestScheduler
 
 You can register at the BCB an automatic movement of funds between your treasury accounts.

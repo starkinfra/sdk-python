@@ -31,6 +31,14 @@ class TestStrStatement(TestCase):
         statement = starkinfra.strstatement.get(statements[0].id)
         self.assertEqual(statements[0].id, statement.id)
 
+    def test_csv_and_chunk(self):
+        statements = [item for item in starkinfra.strstatement.query(limit=10) if item.status == "success"]
+        if not statements:
+            self.skipTest("no successful statement in the sandbox")
+        # whether these bytes start with the gzip signature depends on how the API delivers the file, not confirmed yet
+        self.assertTrue(len(starkinfra.strstatement.csv(statements[0].id)) > 0)
+        self.assertTrue(len(starkinfra.strstatement.chunk(statements[0].id, 1)) > 0)
+
     @skipUnless(writeEnabled, "set STR_SANDBOX_WRITES=1 to create entities in the STR sandbox")
     def test_create(self):
         # the previous UTC day is never past the API's end-of-day cap, at any hour

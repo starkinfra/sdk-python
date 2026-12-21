@@ -1,4 +1,5 @@
 import starkinfra
+from gzip import compress
 from json import loads
 from zoneinfo import ZoneInfo
 from datetime import date, datetime, timedelta, timezone
@@ -50,10 +51,11 @@ class TestStrStatementSignature(TestCase):
         self.assertEqual(parameters(starkinfra.strstatement.get), ["id", "user"])
         self.assertEqual(parameters(starkinfra.strstatement.query), ["limit", "user"])
         self.assertEqual(parameters(starkinfra.strstatement.page), ["cursor", "limit", "user"])
+        self.assertEqual(parameters(starkinfra.strstatement.csv), ["id", "user"])
+        self.assertEqual(parameters(starkinfra.strstatement.chunk), ["id", "number", "user"])
 
-    def test_statement_has_no_csv_chunk_or_log(self):
-        for name in ("csv", "chunk", "log"):
-            self.assertFalse(hasattr(starkinfra.strstatement, name), name)
+    def test_statement_has_no_log(self):
+        self.assertFalse(hasattr(starkinfra.strstatement, "log"))
 
 
 class TestStrStatementCreate(TestCase):
@@ -308,6 +310,69 @@ class TestStrStatementRead(TestCase):
             with self.assertRaises(InternalServerError) as context:
                 list(starkinfra.strstatement.query(user=self.user))
         self.assertNotIsInstance(context.exception, InputErrors)
+
+
+class TestStrStatementDownload(TestCase):
+
+    def setUp(self):
+        self.user = exampleUser()
+        self.body = compress(b"id,amount\n1,100\n2,250\n")
+
+    def test_csv_hits_the_documented_path_and_returns_the_bytes_unchanged(self):
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(self.body)) as sent:
+            content = starkinfra.strstatement.csv("9902000000000001", user=self.user)
+        self.assertEqual(content, self.body)
+        self.assertEqual(content[:2], b"\x1f\x8b")
+        self.assertEqual(sent.call_args.kwargs["url"], sandboxBase + "str-statement/9902000000000001/csv")
+        self.assertTrue({"Access-Id", "Access-Time", "Access-Signature"} <= set(sent.call_args.kwargs["headers"]))
+
+    def test_csv_returns_already_decoded_bytes_unchanged(self):
+        # the API reference does not say how the gzip is delivered, so the SDK returns what arrives
+        decoded = b"id,amount\n1,100\n2,250\n"
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(decoded)):
+            content = starkinfra.strstatement.csv("9902000000000001", user=self.user)
+        self.assertEqual(content, decoded)
+
+    def test_chunk_hits_the_numbered_path(self):
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(self.body)) as sent:
+            content = starkinfra.strstatement.chunk("9902000000000001", 2, user=self.user)
+        self.assertEqual(content, self.body)
+        self.assertEqual(sent.call_args.kwargs["url"], sandboxBase + "str-statement/9902000000000001/chunk/2")
+        self.assertTrue({"Access-Id", "Access-Time", "Access-Signature"} <= set(sent.call_args.kwargs["headers"]))
+
+    def test_download_failures_are_not_input_errors(self):
+        downloads = (
+            ("csv", lambda: starkinfra.strstatement.csv("9902000000000001", user=self.user)),
+            ("chunk", lambda: starkinfra.strstatement.chunk("9902000000000001", 1, user=self.user)),
+        )
+        for name, download in downloads:
+            with self.subTest(download=name):
+                with patch("starkcore.utils.rest.get", side_effect=Timeout()):
+                    with self.assertRaises(UnknownError) as context:
+                        download()
+                self.assertNotIsInstance(context.exception, InputErrors)
+                with patch("starkcore.utils.rest.get", return_value=fakeResponse({}, status=500)):
+                    with self.assertRaises(InternalServerError) as context:
+                        download()
+                self.assertNotIsInstance(context.exception, InputErrors)
+                with patch("starkcore.utils.rest.get", return_value=fakeResponse({}, status=404)):
+                    with self.assertRaises(UnknownError) as context:
+                        download()
+                self.assertNotIsInstance(context.exception, InputErrors)
+
+    def test_download_api_errors_raise_input_errors(self):
+        # the API's error catalog is not published yet, so the test pins only the error shape
+        body = {"errors": [{"code": "invalidStatus", "message": "the statement has not reached status success"}]}
+        downloads = (
+            ("csv", lambda: starkinfra.strstatement.csv("9902000000000001", user=self.user)),
+            ("chunk", lambda: starkinfra.strstatement.chunk("9902000000000001", 1, user=self.user)),
+        )
+        for name, download in downloads:
+            with self.subTest(download=name):
+                with patch("starkcore.utils.rest.get", return_value=fakeResponse(body, status=400)):
+                    with self.assertRaises(InputErrors) as context:
+                        download()
+                self.assertEqual(context.exception.errors[0].code, "invalidStatus")
 
 
 if __name__ == "__main__":

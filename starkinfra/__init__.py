@@ -181,6 +181,13 @@ from .cardmethod.__cardmethod import CardMethod
 from . import publickey
 from .publickey.__publickey import PublicKey
 
+# STR
+from . import strtedrequest
+from .strtedrequest.__strtedrequest import StrTedRequest
+
+from . import strtedreversal
+from .strtedreversal.__strtedreversal import StrTedReversal
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

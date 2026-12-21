@@ -64,6 +64,9 @@ This SDK version is compatible with the Stark Infra API v2.
         - [PixPullSubscription](#create-pixpullsubscriptions): Set up recurring Pix debit authorizations
         - [PixPullRequest](#create-pixpullrequests): Trigger automatic Pix debits against a subscription
         - [PixInternalTransactionReport](#create-pixinternaltransactionreports): Report internal transactions to the Central Bank
+    - [STR](#str)
+        - [StrTedRequest](#create-strtedrequests): Send TED transfers through STR
+        - [StrTedReversal](#create-strtedreversals): Reverse TED transfers received through STR
     - [Ledger](#ledger)
         - [Ledger](#create-ledgers): Track the balance of a given amount
         - [LedgerTransaction](#create-ledgertransactions): Move amounts in and out of a Ledger
@@ -3274,6 +3277,198 @@ You can also get a specific log by its id.
 import starkinfra
 
 log = starkinfra.pixinternaltransactionreport.log.get("5155165527080960")
+
+print(log)
+```
+
+## STR
+
+### Create StrTedRequests
+
+You can create a TED request to send money to an account in any institution registered at the BCB.
+It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+requests = starkinfra.strtedrequest.create([
+    starkinfra.StrTedRequest(
+        amount=150000,  # (R$ 1,500.00)
+        external_id="my-ted-1",  # so we can block anything you send twice by mistake
+        sender_account_number="76543-8",
+        sender_branch_code="1234",
+        sender_account_type="checking",
+        sender_name="Jamie Lannister",
+        sender_tax_id="012.345.678-90",
+        receiver_bank_code="341",
+        receiver_account_number="12345-6",
+        receiver_branch_code="0001",
+        receiver_account_type="checking",
+        receiver_name="Arya Stark",
+        receiver_tax_id="123.456.789-09",
+        description="Invoice 1234",
+        tags=["invoice-1234"],
+    )
+])
+
+for request in requests:
+    print(request)
+```
+
+**Note**: Instead of using StrTedRequest objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the TED request already exists: do not create it again with a new external_id. Call `starkinfra.strtedrequest.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrTedRequests
+
+You can query multiple TED requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strtedrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["invoice-1234"],
+    end_to_end_ids=["STR20220101000000001"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrTedRequest
+
+After its creation, information on a TED request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strtedrequest.get("5155165527080960")
+
+print(request)
+```
+
+### Query StrTedRequest logs
+
+You can query TED request logs to better understand TED request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strtedrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrTedRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strtedrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrTedReversals
+
+You can reverse a TED your institution received, fully or partially, using a StrTedReversal.
+The original operation is identified by its end_to_end_id:
+
+```python
+import starkinfra
+
+reversals = starkinfra.strtedreversal.create([
+    starkinfra.StrTedReversal(
+        amount=150000,  # (R$ 1,500.00)
+        external_id="my-reversal-1",  # so we can block anything you send twice by mistake
+        end_to_end_id="STR20220101000000001",
+        reason="invalidAccount",
+        description="Wrong account",
+        tags=["reversals"],
+    )
+])
+
+for reversal in reversals:
+    print(reversal)
+```
+
+**Note**: Instead of using StrTedReversal objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the TED reversal already exists: do not create it again with a new external_id. Call `starkinfra.strtedreversal.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrTedReversals
+
+You can query multiple TED reversals according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+reversals = starkinfra.strtedreversal.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    end_to_end_ids=["STR20220101000000001"],
+)
+
+for reversal in reversals:
+    print(reversal)
+```
+
+### Get a StrTedReversal
+
+After its creation, information on a TED reversal may be retrieved by its id.
+
+```python
+import starkinfra
+
+reversal = starkinfra.strtedreversal.get("6280549418565632")
+
+print(reversal)
+```
+
+### Query StrTedReversal logs
+
+You can query TED reversal logs to better understand their life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strtedreversal.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrTedReversal log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strtedreversal.log.get("5718398139318272")
 
 print(log)
 ```

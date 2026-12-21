@@ -77,6 +77,8 @@ This SDK version is compatible with the Stark Infra API v2.
         - [StrBalance](#query-strbalances): Read the balances of your treasury accounts at the BCB
         - [StrNotification](#query-strnotifications): Read the operational events STR publishes to your institution
         - [StrStatement](#create-a-strstatement): Request the statement of your treasury accounts at the BCB
+        - [StrInternalRequestScheduler](#create-a-strinternalrequestscheduler): Schedule the automatic movement of funds between your treasury accounts
+        - [BacenUserPermissionHolmes](#create-bacenuserpermissionholmes): Ask the BCB which permissions a tax id holds
     - [Ledger](#ledger)
         - [Ledger](#create-ledgers): Track the balance of a given amount
         - [LedgerTransaction](#create-ledgertransactions): Move amounts in and out of a Ledger
@@ -4201,6 +4203,181 @@ import starkinfra
 statement = starkinfra.strstatement.get("9902000000000001")
 
 print(statement)
+```
+
+### Create a StrInternalRequestScheduler
+
+You can register at the BCB an automatic movement of funds between your treasury accounts.
+Each institution holds a single scheduler: the API rejects the creation if one already exists, or while another is still being registered.
+For each account, send either the percentage (a string between "0" and "100") or the amount in cents, never both, and at least one of the four.
+The SDK does not check these rules, the API does. It is created with status "created" and changes only reflect on the stored object once the BCB confirms them:
+
+```python
+import starkinfra
+
+scheduler = starkinfra.strinternalrequestscheduler.create(
+    starkinfra.StrInternalRequestScheduler(
+        settlement_percentage="80",
+        electronic_amount=1000000,  # (R$ 10000.00)
+    )
+)
+
+print(scheduler)
+```
+
+**Note**: Instead of using a StrInternalRequestScheduler object, you can also pass it in dictionary format
+
+**Note**: There is no external_id. After an unknown error, query the schedulers before calling again.
+
+### Query StrInternalRequestSchedulers
+
+You can query the schedulers registered for your institution.
+
+```python
+import starkinfra
+from datetime import date
+
+schedulers = starkinfra.strinternalrequestscheduler.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["active"],
+)
+
+for scheduler in schedulers:
+    print(scheduler)
+```
+
+### Get a StrInternalRequestScheduler
+
+After its creation, information on a scheduler may be retrieved by its id.
+The API refuses the request while the scheduler is "created" or while an update is pending. Follow it through the query function and the logs meanwhile.
+
+```python
+import starkinfra
+
+scheduler = starkinfra.strinternalrequestscheduler.get("5629499534213120")
+
+print(scheduler)
+```
+
+### Query StrInternalRequestScheduler logs
+
+You can query scheduler logs to better understand scheduler life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strinternalrequestscheduler.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["active"],
+    scheduler_ids=["5629499534213120"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrInternalRequestScheduler log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strinternalrequestscheduler.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create BacenUserPermissionHolmes
+
+You can ask the BCB which permissions one or more tax ids hold.
+Each query is created with status "created" and resolved asynchronously; the answer lands in status, result and permissions:
+
+```python
+import starkinfra
+
+holmes = starkinfra.bacenuserpermissionholmes.create([
+    starkinfra.BacenUserPermissionHolmes(
+        tax_id="012.345.678-90",
+        tags=["onboarding-check-0001"],
+    )
+])
+
+for sherlock in holmes:
+    print(sherlock)
+```
+
+**Note**: Instead of using BacenUserPermissionHolmes objects, you can also pass each element in dictionary format
+
+**Note**: There is no external_id. To find a create whose answer was lost, send a tag unique to the call and query by it before calling again.
+
+### Query BacenUserPermissionHolmes
+
+You can query multiple permission queries according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+holmes = starkinfra.bacenuserpermissionholmes.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["solved"],
+    tags=["onboarding-check-0001"],
+)
+
+for sherlock in holmes:
+    print(sherlock)
+```
+
+### Get a BacenUserPermissionHolmes
+
+After its creation, information on a permission query may be retrieved by its id.
+
+```python
+import starkinfra
+
+sherlock = starkinfra.bacenuserpermissionholmes.get("5203062548709376")
+
+print(sherlock)
+```
+
+### Query BacenUserPermissionHolmes logs
+
+You can query permission query logs to better understand their life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.bacenuserpermissionholmes.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["solved"],
+    holmes_ids=["5203062548709376"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a BacenUserPermissionHolmes log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.bacenuserpermissionholmes.log.get("5718398139318272")
+
+print(log)
 ```
 
 ## Ledger

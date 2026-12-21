@@ -19,6 +19,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - StrBacenPayment and StrBacenPaymentRequest resources, with their logs
 - StrBalance and StrNotification resources
 - StrStatement resource
+- StrInternalRequestScheduler and BacenUserPermissionHolmes resources, with their logs
 
 ## [0.33.0] - 2026-12-18
 ### Changed

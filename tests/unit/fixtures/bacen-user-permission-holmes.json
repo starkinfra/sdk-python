@@ -1,0 +1,124 @@
+{
+    "POST /v2/bacen-user-permission-holmes": {
+        "holmes": [
+            {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "id": "5203062548709376",
+                "permissions": [],
+                "result": "",
+                "status": "created",
+                "tags": [],
+                "taxId": "012.345.678-90",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ],
+        "message": "User Permission Holmes successfully created"
+    },
+    "GET /v2/bacen-user-permission-holmes": {
+        "cursor": null,
+        "holmes": [
+            {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "id": "5203062548709376",
+                "permissions": [
+                    {
+                        "result": "allowed",
+                        "type": "account"
+                    },
+                    {
+                        "result": "notAllowed",
+                        "type": "representative"
+                    }
+                ],
+                "result": "found",
+                "status": "solved",
+                "tags": [],
+                "taxId": "012.345.678-90",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/bacen-user-permission-holmes/:id": {
+        "holmes": {
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "id": "5203062548709376",
+            "permissions": [
+                {
+                    "result": "allowed",
+                    "type": "account"
+                },
+                {
+                    "result": "notAllowed",
+                    "type": "representative"
+                }
+            ],
+            "result": "found",
+            "status": "solved",
+            "tags": [],
+            "taxId": "012.345.678-90",
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/bacen-user-permission-holmes/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "holmes": {
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "id": "5203062548709376",
+                    "permissions": [
+                        {
+                            "result": "allowed",
+                            "type": "account"
+                        },
+                        {
+                            "result": "notAllowed",
+                            "type": "representative"
+                        }
+                    ],
+                    "result": "found",
+                    "status": "solved",
+                    "tags": [],
+                    "taxId": "012.345.678-90",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "id": "5718398139318272",
+                "type": "solved"
+            }
+        ]
+    },
+    "GET /v2/bacen-user-permission-holmes/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "holmes": {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "id": "5203062548709376",
+                "permissions": [
+                    {
+                        "result": "allowed",
+                        "type": "account"
+                    },
+                    {
+                        "result": "notAllowed",
+                        "type": "representative"
+                    }
+                ],
+                "result": "found",
+                "status": "solved",
+                "tags": [],
+                "taxId": "012.345.678-90",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "id": "5718398139318272",
+            "type": "solved"
+        }
+    }
+}

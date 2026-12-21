@@ -67,6 +67,10 @@ commands=(
         "{ python -m unittest tests.sdk.testStrBalance; }"
         "{ python -m unittest tests.sdk.testStrNotification; }"
         "{ python -m unittest tests.sdk.testStrStatement; }"
+        "{ python -m unittest tests.sdk.testStrInternalRequestScheduler; }"
+        "{ python -m unittest tests.sdk.testStrInternalRequestSchedulerLog; }"
+        "{ python -m unittest tests.sdk.testBacenUserPermissionHolmes; }"
+        "{ python -m unittest tests.sdk.testBacenUserPermissionHolmesLog; }"
     )
 
 clen=`expr "${#commands[@]}" - 1` # get length of commands - 1

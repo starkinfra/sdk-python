@@ -218,6 +218,12 @@ from .strnotification.__strnotification import StrNotification
 from . import strstatement
 from .strstatement.__strstatement import StrStatement
 
+from . import strinternalrequestscheduler
+from .strinternalrequestscheduler.__strinternalrequestscheduler import StrInternalRequestScheduler
+
+from . import bacenuserpermissionholmes
+from .bacenuserpermissionholmes.__bacenuserpermissionholmes import BacenUserPermissionHolmes
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

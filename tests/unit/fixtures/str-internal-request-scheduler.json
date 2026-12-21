@@ -1,0 +1,100 @@
+{
+    "POST /v2/str-internal-request-scheduler": {
+        "message": "Internal request scheduler successfully created",
+        "scheduler": {
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "electronicAmount": 1000000,
+            "electronicPercentage": "",
+            "id": "5629499534213120",
+            "settlementAmount": 0,
+            "settlementPercentage": "80",
+            "status": "created",
+            "updated": "2022-01-01T00:00:00.000000+00:00"
+        }
+    },
+    "GET /v2/str-internal-request-scheduler": {
+        "cursor": null,
+        "schedulers": [
+            {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "electronicAmount": 1000000,
+                "electronicPercentage": "",
+                "id": "5629499534213120",
+                "settlementAmount": 0,
+                "settlementPercentage": "80",
+                "status": "active",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-internal-request-scheduler/:id": {
+        "scheduler": {
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "electronicAmount": 1000000,
+            "electronicPercentage": "",
+            "id": "5629499534213120",
+            "settlementAmount": 0,
+            "settlementPercentage": "80",
+            "status": "active",
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "PATCH /v2/str-internal-request-scheduler/:id": {
+        "message": "Internal request scheduler successfully updated",
+        "scheduler": {
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "electronicAmount": 1000000,
+            "electronicPercentage": "",
+            "id": "5629499534213120",
+            "settlementAmount": 0,
+            "settlementPercentage": "50",
+            "status": "active",
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-internal-request-scheduler/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "scheduler": {
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "electronicAmount": 1000000,
+                    "electronicPercentage": "",
+                    "id": "5629499534213120",
+                    "settlementAmount": 0,
+                    "settlementPercentage": "80",
+                    "status": "active",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "active"
+            }
+        ]
+    },
+    "GET /v2/str-internal-request-scheduler/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "scheduler": {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "electronicAmount": 1000000,
+                "electronicPercentage": "",
+                "id": "5629499534213120",
+                "settlementAmount": 0,
+                "settlementPercentage": "80",
+                "status": "active",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "active"
+        }
+    }
+}

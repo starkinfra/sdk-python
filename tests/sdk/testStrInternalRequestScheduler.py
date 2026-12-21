@@ -1,0 +1,37 @@
+import os
+import starkinfra
+from unittest import TestCase, main, skipUnless
+
+
+readEnabled = os.environ.get("STR_SANDBOX") == "1"
+
+
+@skipUnless(readEnabled, "set STR_SANDBOX=1 to call the STR sandbox")
+class TestStrInternalRequestScheduler(TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        from tests.utils.user import exampleProject
+        starkinfra.user = exampleProject
+
+    def test_query(self):
+        schedulers = list(starkinfra.strinternalrequestscheduler.query(limit=5))
+        self.assertTrue(len(schedulers) <= 5)
+
+    def test_page(self):
+        schedulers, cursor = starkinfra.strinternalrequestscheduler.page(limit=2)
+        self.assertTrue(len(schedulers) <= 2)
+
+    def test_get(self):
+        # the API reference says the GET is refused while the scheduler is created or an update is pending, and
+        # the status filter may not be available yet, so the active scheduler is picked client-side
+        schedulers = list(starkinfra.strinternalrequestscheduler.query(limit=5))
+        active = next((scheduler for scheduler in schedulers if scheduler.status == "active"), None)
+        if active is None:
+            self.skipTest("no active scheduler in the sandbox")
+        scheduler = starkinfra.strinternalrequestscheduler.get(active.id)
+        self.assertEqual(active.id, scheduler.id)
+
+
+if __name__ == "__main__":
+    main()

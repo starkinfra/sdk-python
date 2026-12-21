@@ -215,6 +215,9 @@ from .strbalance.__strbalance import StrBalance
 from . import strnotification
 from .strnotification.__strnotification import StrNotification
 
+from . import strstatement
+from .strstatement.__strstatement import StrStatement
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

@@ -76,6 +76,7 @@ This SDK version is compatible with the Stark Infra API v2.
         - [StrBacenPaymentRequest](#query-strbacenpaymentrequests): Read the charges the BCB issued to your institution
         - [StrBalance](#query-strbalances): Read the balances of your treasury accounts at the BCB
         - [StrNotification](#query-strnotifications): Read the operational events STR publishes to your institution
+        - [StrStatement](#create-a-strstatement): Request the statement of your treasury accounts at the BCB
     - [Ledger](#ledger)
         - [Ledger](#create-ledgers): Track the balance of a given amount
         - [LedgerTransaction](#create-ledgertransactions): Move amounts in and out of a Ledger
@@ -4150,6 +4151,56 @@ import starkinfra
 notification = starkinfra.strnotification.get("4644337115725824")
 
 print(notification)
+```
+
+### Create a StrStatement
+
+You can request the statement of one of your treasury accounts at the BCB over a time window.
+It is created with status "created" and filled asynchronously as STR returns its chunks.
+The window is made of date-times, not dates, and both ends must fall on the same movement date and not be in the future.
+A naive datetime is read as UTC and an aware one is converted to UTC. A date, or a string with only a date, raises a ValueError.
+A string must be in UTC ("2022-01-01T23:59:59+00:00"); one with another offset raises a RuntimeError.
+
+```python
+import starkinfra
+from datetime import datetime
+
+statement = starkinfra.strstatement.create(
+    starkinfra.StrStatement(
+        type="settlement",
+        after=datetime(2022, 1, 1, 0, 0, 0),
+        before=datetime(2022, 1, 1, 23, 59, 59),
+    )
+)
+
+print(statement)
+```
+
+**Note**: Instead of using StrStatement objects, you can also pass it in dictionary format
+
+### Query StrStatements
+
+You can query multiple statements you requested, most recent first.
+
+```python
+import starkinfra
+
+statements = starkinfra.strstatement.query(limit=10)
+
+for statement in statements:
+    print(statement)
+```
+
+### Get a StrStatement
+
+After its creation, information on a statement may be retrieved by its id.
+
+```python
+import starkinfra
+
+statement = starkinfra.strstatement.get("9902000000000001")
+
+print(statement)
 ```
 
 ## Ledger

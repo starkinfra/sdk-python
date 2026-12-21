@@ -1,0 +1,20 @@
+{
+    "GET /v2/str-balance": {
+        "balances": [
+            {
+                "amount": 200003838226,
+                "currency": "BRL",
+                "id": "9901000000000001",
+                "type": "settlement",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            },
+            {
+                "amount": 4512900000,
+                "currency": "BRL",
+                "id": "9901000000000002",
+                "type": "electronic",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    }
+}

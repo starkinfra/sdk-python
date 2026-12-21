@@ -1,0 +1,29 @@
+{
+    "GET /v2/str-notification": {
+        "cursor": null,
+        "notifications": [
+            {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR session opened",
+                "id": "4644337115725824",
+                "metadata": {},
+                "referenceDate": "2022-01-01",
+                "type": "strOpen",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-notification/:id": {
+        "notification": {
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "STR session opened",
+            "id": "4644337115725824",
+            "metadata": {},
+            "referenceDate": "2022-01-01",
+            "type": "strOpen",
+            "updated": "2022-01-01T00:00:00.000000+00:00"
+        }
+    }
+}

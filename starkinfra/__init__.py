@@ -209,6 +209,12 @@ from .strbacenpayment.__strbacenpayment import StrBacenPayment
 from . import strbacenpaymentrequest
 from .strbacenpaymentrequest.__strbacenpaymentrequest import StrBacenPaymentRequest
 
+from . import strbalance
+from .strbalance.__strbalance import StrBalance
+
+from . import strnotification
+from .strnotification.__strnotification import StrNotification
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

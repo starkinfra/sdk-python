@@ -74,6 +74,8 @@ This SDK version is compatible with the Stark Infra API v2.
         - [StrJudicialRequest](#create-strjudicialrequests): Register judicial deposits ordered by a court decision
         - [StrBacenPayment](#create-strbacenpayments): Pay charges the BCB issued to your institution
         - [StrBacenPaymentRequest](#query-strbacenpaymentrequests): Read the charges the BCB issued to your institution
+        - [StrBalance](#query-strbalances): Read the balances of your treasury accounts at the BCB
+        - [StrNotification](#query-strnotifications): Read the operational events STR publishes to your institution
     - [Ledger](#ledger)
         - [Ledger](#create-ledgers): Track the balance of a given amount
         - [LedgerTransaction](#create-ledgertransactions): Move amounts in and out of a Ledger
@@ -4101,6 +4103,53 @@ import starkinfra
 log = starkinfra.strbacenpaymentrequest.log.get("5718398139318272")
 
 print(log)
+```
+
+### Query StrBalances
+
+A StrBalance is the current balance of one of your treasury accounts at the BCB: settlement or electronic.
+It is read only, and the route is not paginated: it returns every account at once.
+
+```python
+import starkinfra
+
+balances = starkinfra.strbalance.query()
+
+for balance in balances:
+    print(balance)
+```
+
+### Query StrNotifications
+
+A StrNotification is an operational event STR publishes to your institution: session opening and closing,
+published balances, time grid updates, participant updates and general communications. It is read only.
+
+```python
+import starkinfra
+from datetime import date
+
+notifications = starkinfra.strnotification.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    reference_date=date(2022, 1, 1),
+    types=["strOpen"],
+)
+
+for notification in notifications:
+    print(notification)
+```
+
+### Get a StrNotification
+
+Information on a notification may be retrieved by its id.
+
+```python
+import starkinfra
+
+notification = starkinfra.strnotification.get("4644337115725824")
+
+print(notification)
 ```
 
 ## Ledger

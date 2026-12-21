@@ -203,6 +203,12 @@ from .strinstitutionreversal.__strinstitutionreversal import StrInstitutionRever
 from . import strjudicialrequest
 from .strjudicialrequest.__strjudicialrequest import StrJudicialRequest
 
+from . import strbacenpayment
+from .strbacenpayment.__strbacenpayment import StrBacenPayment
+
+from . import strbacenpaymentrequest
+from .strbacenpaymentrequest.__strbacenpaymentrequest import StrBacenPaymentRequest
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

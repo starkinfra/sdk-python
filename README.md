@@ -72,6 +72,8 @@ This SDK version is compatible with the Stark Infra API v2.
         - [StrInstitutionRequest](#create-strinstitutionrequests): Transfer funds to another participant for an operational reason
         - [StrInstitutionReversal](#create-strinstitutionreversals): Reverse institution requests received through STR
         - [StrJudicialRequest](#create-strjudicialrequests): Register judicial deposits ordered by a court decision
+        - [StrBacenPayment](#create-strbacenpayments): Pay charges the BCB issued to your institution
+        - [StrBacenPaymentRequest](#query-strbacenpaymentrequests): Read the charges the BCB issued to your institution
     - [Ledger](#ledger)
         - [Ledger](#create-ledgers): Track the balance of a given amount
         - [LedgerTransaction](#create-ledgertransactions): Move amounts in and out of a Ledger
@@ -3942,6 +3944,161 @@ You can also get a specific log by its id.
 import starkinfra
 
 log = starkinfra.strjudicialrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrBacenPayments
+
+You can pay a charge the BCB issued to your institution using a StrBacenPayment.
+Identify the charge by the end_to_end_id of its StrBacenPaymentRequest, sent as original_end_to_end_id.
+It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+payments = starkinfra.strbacenpayment.create([
+    starkinfra.StrBacenPayment(
+        amount=12050,  # (R$ 120.50)
+        original_end_to_end_id="SLB20220101000000007",
+        external_id="my-bacen-payment-1",  # so we can block anything you send twice by mistake
+        description="STR fee",
+        tags=["fees"],
+    )
+])
+
+for payment in payments:
+    print(payment)
+```
+
+**Note**: Instead of using StrBacenPayment objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the Bacen payment already exists: do not create it again with a new external_id. Call `starkinfra.strbacenpayment.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrBacenPayments
+
+You can query multiple Bacen payments according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+payments = starkinfra.strbacenpayment.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["fees"],
+    end_to_end_ids=["STR20220101000000008"],
+)
+
+for payment in payments:
+    print(payment)
+```
+
+### Get a StrBacenPayment
+
+After its creation, information on a Bacen payment may be retrieved by its id.
+
+```python
+import starkinfra
+
+payment = starkinfra.strbacenpayment.get("6755684520968192")
+
+print(payment)
+```
+
+### Query StrBacenPayment logs
+
+You can query Bacen payment logs to better understand Bacen payment life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strbacenpayment.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrBacenPayment log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strbacenpayment.log.get("5718398139318272")
+
+print(log)
+```
+
+### Query StrBacenPaymentRequests
+
+A StrBacenPaymentRequest is a charge the BCB issues to your institution. It is created by inbound STR messages, so it is read only.
+Pay it with a StrBacenPayment. You can query multiple Bacen payment requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strbacenpaymentrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["created"],
+    end_to_end_ids=["SLB20220101000000007"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrBacenPaymentRequest
+
+Information on a Bacen payment request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strbacenpaymentrequest.get("5981626624917504")
+
+print(request)
+```
+
+### Query StrBacenPaymentRequest logs
+
+You can query Bacen payment request logs to better understand Bacen payment request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strbacenpaymentrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["created"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrBacenPaymentRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strbacenpaymentrequest.log.get("5718398139318272")
 
 print(log)
 ```

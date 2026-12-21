@@ -16,6 +16,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ### Added
 - StrTedRequest and StrTedReversal resources, with their logs
 - StrInternalRequest, StrExternalRequest, StrInstitutionRequest, StrInstitutionReversal and StrJudicialRequest resources, with their logs
+- StrBacenPayment and StrBacenPaymentRequest resources, with their logs
 
 ## [0.33.0] - 2026-12-18
 ### Changed

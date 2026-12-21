@@ -2,7 +2,9 @@ import starkinfra
 from datetime import datetime
 from unittest import TestCase, main
 from unittest.mock import patch
+from requests import Timeout
 from urllib.parse import parse_qs, urlsplit
+from starkcore.error import InputErrors, InternalServerError, UnknownError
 from starkcore.utils.case import camel_to_snake
 from starkinfra import StrBacenPaymentRequest
 from tests.unit.transport import (
@@ -133,6 +135,22 @@ class TestStrBacenPaymentRequestRead(TestCase):
         self.assertEqual(endpoint(sent.call_args.kwargs["url"]), resourceUrl)
         self.assertEqual(cursor, "abc")
         self.assertEqual([request.id for request in requests], ["5981626624917504"])
+
+    def test_read_failures_are_not_input_errors(self):
+        with patch("starkcore.utils.rest.get", side_effect=Timeout()):
+            with self.assertRaises(UnknownError) as context:
+                starkinfra.strbacenpaymentrequest.get("5981626624917504", user=self.user)
+        self.assertNotIsInstance(context.exception, InputErrors)
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse({}, status=500)):
+            with self.assertRaises(InternalServerError) as context:
+                list(starkinfra.strbacenpaymentrequest.query(user=self.user))
+        self.assertNotIsInstance(context.exception, InputErrors)
+        # the API's error catalog is not published yet, so the test pins only the error shape
+        body = {"errors": [{"code": "invalidPermission", "message": "Permission denied"}]}
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(body, status=400)):
+            with self.assertRaises(InputErrors) as context:
+                starkinfra.strbacenpaymentrequest.log.get("5718398139318272", user=self.user)
+        self.assertEqual(context.exception.errors[0].code, "invalidPermission")
 
 
 class TestStrBacenPaymentRequestLog(TestCase):

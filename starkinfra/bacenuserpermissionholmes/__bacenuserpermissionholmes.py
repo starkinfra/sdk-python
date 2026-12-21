@@ -13,7 +13,7 @@ class BacenUserPermissionHolmes(Resource):
     ## Parameters (required):
     - tax_id [string]: CPF or CNPJ to be queried. ex: "012.345.678-90"
     ## Parameters (optional):
-    - tags [list of strings, default None]: list of strings for reference when searching for BacenUserPermissionHolmes. ex: ["employees", "monthly"]
+    - tags [list of strings, default None]: list of strings for reference when searching for BacenUserPermissionHolmes. ex: ["onboarding-check-0001"]
     ## Attributes (return-only):
     - id [string]: unique id of the permission query. ex: "5203062548709376"
     - bank_code [string]: ISPB of your institution. ex: "20018183"
@@ -77,7 +77,7 @@ def query(limit=None, after=None, before=None, status=None, ids=None, tags=None,
     - before [datetime.date or string, default None]: date filter for objects created only before specified date. ex: datetime.date(2022, 1, 2)
     - status [list of strings, default None]: filter for status of retrieved objects. Options: "created", "solving", "solved", "failed"
     - ids [list of strings, default None]: list of ids to filter retrieved objects. Max = 100. ex: ["5203062548709376", "5718398139318272"]
-    - tags [list of strings, default None]: tags to filter retrieved objects. ex: ["employees", "monthly"]
+    - tags [list of strings, default None]: tags to filter retrieved objects. ex: ["onboarding-check-0001"]
     - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call.
     ## Return:
     - generator of BacenUserPermissionHolmes objects with updated attributes
@@ -105,7 +105,7 @@ def page(cursor=None, limit=None, after=None, before=None, status=None, ids=None
     - before [datetime.date or string, default None]: date filter for objects created only before specified date. ex: datetime.date(2022, 1, 2)
     - status [list of strings, default None]: filter for status of retrieved objects. Options: "created", "solving", "solved", "failed"
     - ids [list of strings, default None]: list of ids to filter retrieved objects. Max = 100. ex: ["5203062548709376", "5718398139318272"]
-    - tags [list of strings, default None]: tags to filter retrieved objects. ex: ["employees", "monthly"]
+    - tags [list of strings, default None]: tags to filter retrieved objects. ex: ["onboarding-check-0001"]
     - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call.
     ## Return:
     - list of BacenUserPermissionHolmes objects with updated attributes

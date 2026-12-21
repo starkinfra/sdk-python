@@ -195,6 +195,58 @@ class TestStrInternalRequestSchedulerCreate(TestCase):
                 )
         self.assertEqual(context.exception.errors[0].code, "invalidPermission")
 
+    def test_create_sends_only_the_creation_fields_of_a_fetched_scheduler(self):
+        body = fixture(slug, "GET /v2/str-internal-request-scheduler/:id")
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(body)):
+            fetched = starkinfra.strinternalrequestscheduler.get("5629499534213120", user=self.user)
+        response = fakeResponse(fixture(slug, "POST /v2/str-internal-request-scheduler"))
+        with patch("starkcore.utils.rest.post", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.create(fetched, user=self.user)
+        sentBody = loads(sent.call_args.kwargs["data"])
+        creationFields = {"settlementPercentage", "settlementAmount", "electronicPercentage", "electronicAmount"}
+        self.assertTrue(set(sentBody) <= creationFields)
+        for name in ("id", "bankCode", "status", "created", "updated"):
+            self.assertNotIn(name, sentBody)
+        self.assertEqual(sentBody, {
+            "settlementPercentage": fetched.settlement_percentage,
+            "settlementAmount": fetched.settlement_amount,
+            "electronicPercentage": fetched.electronic_percentage,
+            "electronicAmount": fetched.electronic_amount,
+        })
+        self.assertEqual(sentBody["settlementAmount"], 0)
+        self.assertEqual(sentBody["electronicPercentage"], "")
+
+    def test_create_converts_a_dict_scheduler(self):
+        response = fakeResponse(fixture(slug, "POST /v2/str-internal-request-scheduler"))
+        with patch("starkcore.utils.rest.post", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.create(
+                {"settlement_amount": 500, "electronic_percentage": "12.5"},
+                user=self.user,
+            )
+        self.assertEqual(loads(sent.call_args.kwargs["data"]), {
+            "settlementAmount": 500,
+            "electronicPercentage": "12.5",
+        })
+
+    def test_create_rejects_a_dict_with_an_unknown_field(self):
+        with patch("starkcore.utils.rest.post") as sent:
+            with self.assertRaises(TypeError):
+                starkinfra.strinternalrequestscheduler.create(
+                    {"settlement_amount": 500, "unknown_field": 1},
+                    user=self.user,
+                )
+        sent.assert_not_called()
+
+    def test_create_leaves_the_callers_scheduler_unchanged(self):
+        body = fixture(slug, "GET /v2/str-internal-request-scheduler/:id")
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(body)):
+            fetched = starkinfra.strinternalrequestscheduler.get("5629499534213120", user=self.user)
+        response = fakeResponse(fixture(slug, "POST /v2/str-internal-request-scheduler"))
+        with patch("starkcore.utils.rest.post", return_value=response):
+            starkinfra.strinternalrequestscheduler.create(fetched, user=self.user)
+        self.assertEqual(fetched.id, "5629499534213120")
+        self.assertEqual(fetched.status, body["scheduler"]["status"])
+
 
 class TestStrInternalRequestSchedulerRead(TestCase):
 

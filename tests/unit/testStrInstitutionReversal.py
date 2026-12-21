@@ -187,6 +187,22 @@ class TestStrInstitutionReversalRead(TestCase):
         self.assertEqual(cursor, "abc")
         self.assertEqual([reversal.id for reversal in reversals], ["6280549418565632"])
 
+    def test_read_failures_are_not_input_errors(self):
+        with patch("starkcore.utils.rest.get", side_effect=Timeout()):
+            with self.assertRaises(UnknownError) as context:
+                starkinfra.strinstitutionreversal.get("6280549418565632", user=self.user)
+        self.assertNotIsInstance(context.exception, InputErrors)
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse({}, status=500)):
+            with self.assertRaises(InternalServerError) as context:
+                list(starkinfra.strinstitutionreversal.query(user=self.user))
+        self.assertNotIsInstance(context.exception, InputErrors)
+        # the API's error catalog is not published yet, so the test pins only the error shape
+        body = {"errors": [{"code": "invalidPermission", "message": "Permission denied"}]}
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(body, status=400)):
+            with self.assertRaises(InputErrors) as context:
+                starkinfra.strinstitutionreversal.log.get("5718398139318272", user=self.user)
+        self.assertEqual(context.exception.errors[0].code, "invalidPermission")
+
 
 class TestStrInstitutionReversalLog(TestCase):
 

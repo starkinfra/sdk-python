@@ -177,6 +177,22 @@ class TestStrInternalRequestRead(TestCase):
         self.assertEqual(cursor, "abc")
         self.assertEqual([request.id for request in requests], ["4786893418053632"])
 
+    def test_read_failures_are_not_input_errors(self):
+        with patch("starkcore.utils.rest.get", side_effect=Timeout()):
+            with self.assertRaises(UnknownError) as context:
+                starkinfra.strinternalrequest.get("4786893418053632", user=self.user)
+        self.assertNotIsInstance(context.exception, InputErrors)
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse({}, status=500)):
+            with self.assertRaises(InternalServerError) as context:
+                list(starkinfra.strinternalrequest.query(user=self.user))
+        self.assertNotIsInstance(context.exception, InputErrors)
+        # the API's error catalog is not published yet, so the test pins only the error shape
+        body = {"errors": [{"code": "invalidPermission", "message": "Permission denied"}]}
+        with patch("starkcore.utils.rest.get", return_value=fakeResponse(body, status=400)):
+            with self.assertRaises(InputErrors) as context:
+                starkinfra.strinternalrequest.log.get("5718398139318272", user=self.user)
+        self.assertEqual(context.exception.errors[0].code, "invalidPermission")
+
 
 class TestStrInternalRequestLog(TestCase):
 

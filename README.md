@@ -4262,6 +4262,31 @@ scheduler = starkinfra.strinternalrequestscheduler.get("5629499534213120")
 print(scheduler)
 ```
 
+### Update a StrInternalRequestScheduler
+
+You can change the configuration of a scheduler by its id.
+The update replaces the whole configuration of both accounts: send every field you want to keep.
+The same exclusivity applies as on creation: for each account, either the percentage or the amount, never both.
+The API refuses the update while the scheduler is "created" or while a previous update is still pending.
+
+```python
+import starkinfra
+
+scheduler = starkinfra.strinternalrequestscheduler.update(
+    "5629499534213120",
+    settlement_percentage="50",
+    electronic_amount=1000000,  # (R$ 10000.00)
+)
+
+print(scheduler)
+```
+
+**Note**: Any field you omit is removed from the scheduler, it is not merged with the current configuration. Passing None is the same as omitting the field. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
+
+**Note**: There is no external_id. After an unknown error, before calling again, look for an "updating" log of this scheduler (log.query with scheduler_ids) created after your call and whose snapshot carries the configuration you sent: an older "updating" log does not confirm your call. A refusal because an update is pending can mean your earlier call was accepted.
+
+**Note**: The update takes effect only after the BCB confirms it. Follow it through the logs.
+
 ### Query StrInternalRequestScheduler logs
 
 You can query scheduler logs to better understand scheduler life cycles.

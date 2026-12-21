@@ -51,6 +51,7 @@ def create(scheduler, user=None):
     Register at the BCB an automatic movement of funds between your treasury accounts.
     Each institution holds a single scheduler. The API rejects the call if one already exists or is still being registered.
     There is no external_id: after an unknown error, query the schedulers before calling again.
+    Once it exists, use update to change it.
     Only the four creation fields are sent: a scheduler read from the API can be passed back, and its return-only fields are dropped.
     ## Parameters (required):
     - scheduler [StrInternalRequestScheduler object or dictionary]: StrInternalRequestScheduler object to be created in the API.
@@ -130,3 +131,32 @@ def page(cursor=None, limit=None, after=None, before=None, status=None, user=Non
         status=status,
         user=user,
     )
+
+
+def update(id, settlement_percentage=None, settlement_amount=None, electronic_percentage=None, electronic_amount=None,
+           user=None):
+    """# Update a StrInternalRequestScheduler
+    The update replaces the whole configuration: send every field you want to keep, because any field you omit is removed from the scheduler.
+    Passing None is the same as omitting the field. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
+    The change is queued to the BCB and takes effect only once the BCB confirms it; follow it through the logs.
+    For each account, percentage and amount are mutually exclusive, as on creation. The SDK sends exactly the fields you inform and does not check the rule: the API does.
+    The API refuses the update while the scheduler is "created" (not yet confirmed by the BCB) and while a previous update is still pending.
+    There is no external_id. After an unknown error, before calling again, look for an "updating" log of this scheduler (log.query with scheduler_ids) created after your call and whose snapshot carries the configuration you sent: an older "updating" log does not confirm your call. A refusal because an update is pending can mean your earlier call was accepted.
+    ## Parameters (required):
+    - id [string]: object unique id. ex: "5629499534213120"
+    ## Parameters (optional):
+    - settlement_percentage [string, default None]: percentage of the settlement account balance to move, as a string between "0" and "100". Mutually exclusive with settlement_amount. ex: "80"
+    - settlement_amount [integer, default None]: amount in cents to move from the settlement account. Mutually exclusive with settlement_percentage. ex: 1000000 (R$ 10000.00)
+    - electronic_percentage [string, default None]: percentage of the electronic account balance to move, as a string between "0" and "100". Mutually exclusive with electronic_amount. ex: "50"
+    - electronic_amount [integer, default None]: amount in cents to move from the electronic account. Mutually exclusive with electronic_percentage. ex: 1000000 (R$ 10000.00)
+    - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call.
+    ## Return:
+    - StrInternalRequestScheduler object with updated attributes
+    """
+    payload = {
+        "settlement_percentage": settlement_percentage,
+        "settlement_amount": settlement_amount,
+        "electronic_percentage": electronic_percentage,
+        "electronic_amount": electronic_amount,
+    }
+    return rest.patch_id(resource=_resource, id=id, payload=payload, user=user)

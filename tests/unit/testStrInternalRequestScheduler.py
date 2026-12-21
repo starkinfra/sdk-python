@@ -75,6 +75,10 @@ class TestStrInternalRequestSchedulerSignature(TestCase):
             parameters(starkinfra.strinternalrequestscheduler.page),
             ["cursor"] + filterParameters + ["user"],
         )
+        self.assertEqual(
+            parameters(starkinfra.strinternalrequestscheduler.update),
+            ["id"] + optionalParameters + ["user"],
+        )
 
     def test_log_parameters_keep_the_documented_order(self):
         log = starkinfra.strinternalrequestscheduler.log
@@ -85,9 +89,6 @@ class TestStrInternalRequestSchedulerSignature(TestCase):
         self.assertEqual(parameters(log.get), ["id", "user"])
         self.assertEqual(parameters(log.query), logFilterParameters + ["user"])
         self.assertEqual(parameters(log.page), ["cursor"] + logFilterParameters + ["user"])
-
-    def test_scheduler_has_no_update_yet(self):
-        self.assertFalse(hasattr(starkinfra.strinternalrequestscheduler, "update"))
 
 
 class TestStrInternalRequestSchedulerCreate(TestCase):
@@ -307,6 +308,93 @@ class TestStrInternalRequestSchedulerRead(TestCase):
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(body, status=400)):
             with self.assertRaises(InputErrors) as context:
                 starkinfra.strinternalrequestscheduler.get("5629499534213120", user=self.user)
+        self.assertEqual(context.exception.errors[0].code, "invalidStatus")
+
+
+class TestStrInternalRequestSchedulerUpdate(TestCase):
+
+    def setUp(self):
+        self.user = exampleUser()
+        self.schedulerId = "5629499534213120"
+
+    def test_update_sends_only_the_informed_fields(self):
+        response = fakeResponse(fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id"))
+        with patch("starkcore.utils.rest.patch", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.update(self.schedulerId, settlement_amount=100000, user=self.user)
+        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/" + self.schedulerId)
+        self.assertEqual(loads(sent.call_args.kwargs["data"]), {"settlementAmount": 100000})
+        self.assertTrue({"Access-Id", "Access-Time", "Access-Signature"} <= set(sent.call_args.kwargs["headers"]))
+
+    def test_update_without_fields_sends_an_empty_body(self):
+        # the SDK sends the empty body as asked; how the API handles an update with no field is not confirmed yet
+        response = fakeResponse(fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id"))
+        with patch("starkcore.utils.rest.patch", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.update(self.schedulerId, user=self.user)
+        self.assertEqual(sent.call_args.kwargs["url"], resourceUrl + "/" + self.schedulerId)
+        self.assertEqual(sent.call_args.kwargs["data"], "")
+        self.assertTrue({"Access-Id", "Access-Time", "Access-Signature"} <= set(sent.call_args.kwargs["headers"]))
+
+    def test_update_sends_the_complete_configuration(self):
+        response = fakeResponse(fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id"))
+        with patch("starkcore.utils.rest.patch", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.update(
+                self.schedulerId,
+                settlement_percentage="80",
+                electronic_amount=1000000,
+                user=self.user,
+            )
+        self.assertEqual(loads(sent.call_args.kwargs["data"]), {
+            "settlementPercentage": "80",
+            "electronicAmount": 1000000,
+        })
+
+    def test_update_keeps_empty_and_zero_values_as_given(self):
+        response = fakeResponse(fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id"))
+        with patch("starkcore.utils.rest.patch", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.update(
+                self.schedulerId,
+                settlement_percentage="",
+                settlement_amount=0,
+                user=self.user,
+            )
+        self.assertEqual(loads(sent.call_args.kwargs["data"]), {
+            "settlementPercentage": "",
+            "settlementAmount": 0,
+        })
+
+    def test_update_parses_the_returned_scheduler(self):
+        body = fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id")
+        with patch("starkcore.utils.rest.patch", return_value=fakeResponse(body)):
+            scheduler = starkinfra.strinternalrequestscheduler.update(
+                self.schedulerId,
+                settlement_percentage="50",
+                electronic_amount=1000000,
+                user=self.user,
+            )
+        self.assertIsInstance(scheduler, StrInternalRequestScheduler)
+        for key, value in body["scheduler"].items():
+            if key in ("created", "updated"):
+                continue
+            self.assertEqual(getattr(scheduler, camel_to_snake(key)), value, key)
+        self.assertEqual(scheduler.created, datetime(2022, 1, 1, 0, 0, 0))
+        self.assertEqual(scheduler.updated, datetime(2022, 1, 1, 0, 0, 2))
+
+    def test_update_failures_are_not_input_errors(self):
+        with patch("starkcore.utils.rest.patch", side_effect=Timeout()):
+            with self.assertRaises(UnknownError) as context:
+                starkinfra.strinternalrequestscheduler.update(self.schedulerId, settlement_amount=1, user=self.user)
+        self.assertNotIsInstance(context.exception, InputErrors)
+        with patch("starkcore.utils.rest.patch", return_value=fakeResponse({}, status=500)):
+            with self.assertRaises(InternalServerError) as context:
+                starkinfra.strinternalrequestscheduler.update(self.schedulerId, settlement_amount=1, user=self.user)
+        self.assertNotIsInstance(context.exception, InputErrors)
+
+    def test_update_api_errors_raise_input_errors(self):
+        # the API's error catalog is not published yet, so the test pins only the error shape
+        body = {"errors": [{"code": "invalidStatus", "message": "Scheduler cannot be updated"}]}
+        with patch("starkcore.utils.rest.patch", return_value=fakeResponse(body, status=400)):
+            with self.assertRaises(InputErrors) as context:
+                starkinfra.strinternalrequestscheduler.update(self.schedulerId, settlement_amount=1, user=self.user)
         self.assertEqual(context.exception.errors[0].code, "invalidStatus")
 
 

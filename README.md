@@ -5696,7 +5696,7 @@ elif event.subscription in ("str-ted-request.in", "str-ted-request.out"):
     print(event.log.request)
 ```
 
-Note: the "str-notification" subscription has no Log class yet and keeps `event.log` as a dict.
+Note: a subscription without a Log class keeps `event.log` as a dict.
 
 ### Query webhook events
 

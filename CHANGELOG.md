@@ -25,7 +25,6 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ### Changed
 - Event.log of the typed STR subscriptions and bacen-user-permission-holmes is now their resource Log object instead of a dict: read event.log.request.amount instead of event.log["request"]["amount"] (or .reversal, .payment, .scheduler, .holmes)
-- Event.log of str-notification stays a dict until its log content is defined, and will change the same way when it is typed
 
 ## [0.33.0] - 2026-12-18
 ### Changed

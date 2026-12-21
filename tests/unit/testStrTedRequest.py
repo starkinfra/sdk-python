@@ -1,16 +1,23 @@
 import starkinfra
 from json import loads
-from inspect import signature
 from datetime import datetime
 from unittest import TestCase, main
 from unittest.mock import patch
 from requests import Timeout
-from ellipticcurve import PrivateKey
 from urllib.parse import parse_qs, urlsplit
 from starkcore.error import InputErrors, InternalServerError, UnknownError
 from starkcore.utils.case import camel_to_snake
 from starkinfra import StrTedRequest
-from tests.unit.transport import endpoint, fakeResponse, fixture, sandboxBase
+from tests.unit.transport import (
+    camelFilters,
+    endpoint,
+    exampleUser,
+    fakeResponse,
+    filters,
+    fixture,
+    parameters,
+    sandboxBase,
+)
 
 
 slug = "str-ted-request"
@@ -31,28 +38,6 @@ filterParameters = ["limit", "after", "before", "status", "ids", "end_to_end_ids
 
 logFilterParameters = ["limit", "after", "before", "types", "request_ids"]
 
-filters = {
-    "limit": 10,
-    "after": "2022-01-01",
-    "before": "2022-01-02",
-    "status": ["success"],
-    "ids": ["1"],
-    "end_to_end_ids": ["E1"],
-    "external_ids": ["x"],
-    "tags": ["t"],
-}
-
-camelFilters = {
-    "limit": ["10"],
-    "after": ["2022-01-01"],
-    "before": ["2022-01-02"],
-    "status": ["success"],
-    "ids": ["1"],
-    "endToEndIds": ["E1"],
-    "externalIds": ["x"],
-    "tags": ["t"],
-}
-
 logFilters = {
     "limit": 5,
     "after": "2022-01-01",
@@ -68,10 +53,6 @@ camelLogFilters = {
     "types": ["success"],
     "requestIds": ["1,2"],
 }
-
-
-def exampleUser():
-    return starkinfra.Project(environment="sandbox", id="1000000000000001", private_key=PrivateKey().toPem())
 
 
 def exampleRequestKwargs():
@@ -90,10 +71,6 @@ def exampleRequestKwargs():
         "receiver_name": "Arya Stark",
         "receiver_tax_id": "123.456.789-09",
     }
-
-
-def parameters(function):
-    return list(signature(function).parameters)
 
 
 class TestStrTedRequestSignature(TestCase):

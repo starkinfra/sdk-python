@@ -188,6 +188,21 @@ from .strtedrequest.__strtedrequest import StrTedRequest
 from . import strtedreversal
 from .strtedreversal.__strtedreversal import StrTedReversal
 
+from . import strinternalrequest
+from .strinternalrequest.__strinternalrequest import StrInternalRequest
+
+from . import strexternalrequest
+from .strexternalrequest.__strexternalrequest import StrExternalRequest
+
+from . import strinstitutionrequest
+from .strinstitutionrequest.__strinstitutionrequest import StrInstitutionRequest
+
+from . import strinstitutionreversal
+from .strinstitutionreversal.__strinstitutionreversal import StrInstitutionReversal
+
+from . import strjudicialrequest
+from .strjudicialrequest.__strjudicialrequest import StrJudicialRequest
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

@@ -1,0 +1,138 @@
+{
+    "POST /v2/str-external-request": {
+        "message": "External request successfully created",
+        "requests": [
+            {
+                "accountNumber": "123456",
+                "accountType": "checking",
+                "amount": 500000,
+                "bacenId": null,
+                "bankCode": "20018183",
+                "branchCode": "0001",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Treasury withdrawal",
+                "endToEndId": null,
+                "externalId": "my-external-1",
+                "flow": "out",
+                "id": "6613931466260480",
+                "name": "Stark Bank S.A.",
+                "receiverBankCode": "60701190",
+                "senderBankCode": "20018183",
+                "status": "created",
+                "tags": [],
+                "taxId": "20.018.183/0001-80",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-external-request": {
+        "cursor": null,
+        "requests": [
+            {
+                "accountNumber": "123456",
+                "accountType": "checking",
+                "amount": 500000,
+                "bacenId": "20018183202201010000004",
+                "bankCode": "20018183",
+                "branchCode": "0001",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Treasury withdrawal",
+                "endToEndId": "STR20220101000000004",
+                "externalId": "my-external-1",
+                "flow": "out",
+                "id": "6613931466260480",
+                "name": "Stark Bank S.A.",
+                "receiverBankCode": "60701190",
+                "senderBankCode": "20018183",
+                "status": "success",
+                "tags": [],
+                "taxId": "20.018.183/0001-80",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-external-request/:id": {
+        "request": {
+            "accountNumber": "123456",
+            "accountType": "checking",
+            "amount": 500000,
+            "bacenId": "20018183202201010000004",
+            "bankCode": "20018183",
+            "branchCode": "0001",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "Treasury withdrawal",
+            "endToEndId": "STR20220101000000004",
+            "externalId": "my-external-1",
+            "flow": "out",
+            "id": "6613931466260480",
+            "name": "Stark Bank S.A.",
+            "receiverBankCode": "60701190",
+            "senderBankCode": "20018183",
+            "status": "success",
+            "tags": [],
+            "taxId": "20.018.183/0001-80",
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-external-request/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "accountNumber": "123456",
+                    "accountType": "checking",
+                    "amount": 500000,
+                    "bacenId": "20018183202201010000004",
+                    "bankCode": "20018183",
+                    "branchCode": "0001",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Treasury withdrawal",
+                    "endToEndId": "STR20220101000000004",
+                    "externalId": "my-external-1",
+                    "flow": "out",
+                    "id": "6613931466260480",
+                    "name": "Stark Bank S.A.",
+                    "receiverBankCode": "60701190",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "taxId": "20.018.183/0001-80",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-external-request/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "request": {
+                "accountNumber": "123456",
+                "accountType": "checking",
+                "amount": 500000,
+                "bacenId": "20018183202201010000004",
+                "bankCode": "20018183",
+                "branchCode": "0001",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Treasury withdrawal",
+                "endToEndId": "STR20220101000000004",
+                "externalId": "my-external-1",
+                "flow": "out",
+                "id": "6613931466260480",
+                "name": "Stark Bank S.A.",
+                "receiverBankCode": "60701190",
+                "senderBankCode": "20018183",
+                "status": "success",
+                "tags": [],
+                "taxId": "20.018.183/0001-80",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

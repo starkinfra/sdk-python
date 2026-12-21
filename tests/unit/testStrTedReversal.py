@@ -1,16 +1,23 @@
 import starkinfra
 from json import loads
-from inspect import signature
 from datetime import datetime
 from unittest import TestCase, main
 from unittest.mock import patch
 from requests import Timeout
-from ellipticcurve import PrivateKey
 from urllib.parse import parse_qs, urlsplit
 from starkcore.error import InputErrors, InternalServerError, UnknownError
 from starkcore.utils.case import camel_to_snake
 from starkinfra import StrTedReversal
-from tests.unit.transport import endpoint, fakeResponse, fixture, sandboxBase
+from tests.unit.transport import (
+    camelFilters,
+    endpoint,
+    exampleUser,
+    fakeResponse,
+    filters,
+    fixture,
+    parameters,
+    sandboxBase,
+)
 
 
 slug = "str-ted-reversal"
@@ -26,28 +33,6 @@ attributeParameters = [
 filterParameters = ["limit", "after", "before", "status", "ids", "end_to_end_ids", "external_ids", "tags"]
 
 logFilterParameters = ["limit", "after", "before", "types", "reversal_ids"]
-
-filters = {
-    "limit": 10,
-    "after": "2022-01-01",
-    "before": "2022-01-02",
-    "status": ["success"],
-    "ids": ["1"],
-    "end_to_end_ids": ["E1"],
-    "external_ids": ["x"],
-    "tags": ["t"],
-}
-
-camelFilters = {
-    "limit": ["10"],
-    "after": ["2022-01-01"],
-    "before": ["2022-01-02"],
-    "status": ["success"],
-    "ids": ["1"],
-    "endToEndIds": ["E1"],
-    "externalIds": ["x"],
-    "tags": ["t"],
-}
 
 logFilters = {
     "limit": 5,
@@ -66,10 +51,6 @@ camelLogFilters = {
 }
 
 
-def exampleUser():
-    return starkinfra.Project(environment="sandbox", id="1000000000000001", private_key=PrivateKey().toPem())
-
-
 def exampleReversalKwargs():
     return {
         "amount": 150000,
@@ -77,10 +58,6 @@ def exampleReversalKwargs():
         "end_to_end_id": "STR20220101000000001",
         "reason": "invalidAccount",
     }
-
-
-def parameters(function):
-    return list(signature(function).parameters)
 
 
 class TestStrTedReversalSignature(TestCase):

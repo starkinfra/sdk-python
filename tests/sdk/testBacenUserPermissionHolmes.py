@@ -32,7 +32,7 @@ class TestBacenUserPermissionHolmes(TestCase):
 
     @skipUnless(writeEnabled, "set STR_SANDBOX_WRITES=1 to create entities in the STR sandbox")
     def test_create(self):
-        # the only tax id the sandbox answers for this query
+        # sandbox test tax id
         holmes = starkinfra.bacenuserpermissionholmes.create([
             starkinfra.BacenUserPermissionHolmes(tax_id="999.999.998-08", tags=["permission-holmes-test"]),
         ])

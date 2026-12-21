@@ -4316,7 +4316,7 @@ scheduler = starkinfra.strinternalrequestscheduler.update(
 print(scheduler)
 ```
 
-**Note**: Any field you omit is removed from the scheduler, it is not merged with the current configuration. Passing None is the same as omitting the field. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
+**Note**: Any field you omit is removed from the scheduler, it is not merged with the current configuration. Passing None is the same as omitting the field. A scheduler read from the API returns the unused side as "" and 0: pass only the value in use for each account, never both. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
 
 **Note**: There is no external_id. After an unknown error, before calling again, look for an "updating" log of this scheduler (log.query with scheduler_ids) created after your call and whose snapshot carries the configuration you sent: an older "updating" log does not confirm your call. A refusal because an update is pending can mean your earlier call was accepted.
 
@@ -4444,7 +4444,7 @@ print(log)
 ### Query StrInstitutions
 
 A StrInstitution is an institution registered as an STR participant at the BCB. It is read only.
-The route is not paginated: one call returns every matching institution, up to limit.
+The route is not paginated: one call returns the matching institutions up to limit. Without limit, the API's default applies, so pass limit (up to 10000) to get the whole list.
 The list is refreshed periodically, so it is eventually consistent with the BCB.
 
 ```python

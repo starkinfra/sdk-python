@@ -137,7 +137,7 @@ def update(id, settlement_percentage=None, settlement_amount=None, electronic_pe
            user=None):
     """# Update a StrInternalRequestScheduler
     The update replaces the whole configuration: send every field you want to keep, because any field you omit is removed from the scheduler.
-    Passing None is the same as omitting the field. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
+    Passing None is the same as omitting the field. A scheduler read from the API returns the unused side as "" and 0: pass only the value in use for each account, never both. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
     The change is queued to the BCB and takes effect only once the BCB confirms it; follow it through the logs.
     For each account, percentage and amount are mutually exclusive, as on creation. The SDK sends exactly the fields you inform and does not check the rule: the API does.
     The API refuses the update while the scheduler is "created" (not yet confirmed by the BCB) and while a previous update is still pending.

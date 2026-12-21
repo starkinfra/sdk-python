@@ -32,9 +32,9 @@ class TestStrStatement(TestCase):
         self.assertEqual(statements[0].id, statement.id)
 
     def test_csv_and_chunk(self):
-        statements = [item for item in starkinfra.strstatement.query(limit=10) if item.status == "success"]
+        statements = [item for item in starkinfra.strstatement.query(limit=10) if item.status == "success" and item.chunk_count]
         if not statements:
-            self.skipTest("no successful statement in the sandbox")
+            self.skipTest("no successful statement with chunks in the sandbox")
         # whether these bytes start with the gzip signature depends on how the API delivers the file, not confirmed yet
         self.assertTrue(len(starkinfra.strstatement.csv(statements[0].id)) > 0)
         self.assertTrue(len(starkinfra.strstatement.chunk(statements[0].id, 1)) > 0)

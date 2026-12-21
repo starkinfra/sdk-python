@@ -74,7 +74,7 @@ class Event(Resource):
     list all generated updates on entities.
     ## Attributes (return-only):
     - id [string]: unique id returned when the Event is created. ex: "5656565656565656"
-    - log [Log]: a Log object from one of the subscribed services (PixRequestLog, PixReversalLog, StrTedRequestLog, StrTedReversalLog). Subscriptions without a Log class keep a raw dict
+    - log [Log]: the Log object of the subscription's resource, such as PixRequestLog or StrTedRequestLog. Subscriptions without a Log class keep a raw dict
     - created [datetime.datetime]: creation datetime for the notification Event. ex: datetime.datetime(2020, 3, 10, 10, 30, 0, 0)
     - is_delivered [bool]: true if the Event has been successfully delivered to the user url. ex: False
     - subscription [string]: service that triggered this Event. Options: "pix-request.in", "pix-request.out", "pix-reversal.in", "pix-reversal.out", "pix-key", "pix-claim", "pix-infraction", "pix-chargeback", "pix-dispute", "pix-pull-subscription", "pix-pull-request", "issuing-card", "issuing-invoice", "issuing-purchase", "credit-note", "business-identity", "str-ted-request.in", "str-ted-request.out", "str-ted-reversal.in", "str-ted-reversal.out", "str-external-request.in", "str-external-request.out", "str-institution-request.in", "str-institution-request.out", "str-institution-reversal.in", "str-institution-reversal.out", "str-internal-request.in", "str-internal-request.out", "str-judicial-request.out", "str-bacen-payment", "str-bacen-payment-request", "str-internal-request-scheduler", "bacen-user-permission-holmes". Any subscription without a Log class keeps the log as a raw dict

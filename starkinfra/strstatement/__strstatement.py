@@ -14,8 +14,8 @@ class StrStatement(Resource):
     to the Stark Infra API and returns the created object.
     ## Parameters (required):
     - type [string]: treasury account to be reported. Options: "settlement", "electronic"
-    - after [datetime.datetime or string]: start of the window, in ISO 8601. It must be a date-time on the same day as before and not in the future. A naive datetime is read as UTC and an aware one is converted to UTC. Dates are rejected. Sent with second precision. ex: datetime.datetime(2022, 1, 1, 0, 0, 0)
-    - before [datetime.datetime or string]: end of the window, in ISO 8601. It must be a date-time on the same day as after and not in the future. A naive datetime is read as UTC and an aware one is converted to UTC. Dates are rejected. Sent with second precision. ex: datetime.datetime(2022, 1, 1, 23, 59, 59)
+    - after [datetime.datetime or string]: start of the window, in ISO 8601. It must be a date-time on the same day as before and not in the future. A naive datetime is read as UTC and an aware one is converted to UTC. Dates are rejected. Strings must use the +00:00 offset. Sent with second precision. ex: datetime.datetime(2022, 1, 1, 0, 0, 0)
+    - before [datetime.datetime or string]: end of the window, in ISO 8601. It must be a date-time on the same day as after and not in the future. A naive datetime is read as UTC and an aware one is converted to UTC. Dates are rejected. Strings must use the +00:00 offset. Sent with second precision. ex: datetime.datetime(2022, 1, 1, 23, 59, 59)
     ## Attributes (return-only):
     - id [string]: unique id of the statement. ex: "9902000000000001"
     - status [string]: current status of the statement. Options: "created", "processing", "success", "failed"

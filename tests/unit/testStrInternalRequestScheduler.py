@@ -325,6 +325,24 @@ class TestStrInternalRequestSchedulerUpdate(TestCase):
         self.assertEqual(loads(sent.call_args.kwargs["data"]), {"settlementAmount": 100000})
         self.assertTrue({"Access-Id", "Access-Time", "Access-Signature"} <= set(sent.call_args.kwargs["headers"]))
 
+    def test_update_maps_every_field(self):
+        response = fakeResponse(fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id"))
+        with patch("starkcore.utils.rest.patch", return_value=response) as sent:
+            starkinfra.strinternalrequestscheduler.update(
+                self.schedulerId,
+                settlement_percentage="80",
+                settlement_amount=1,
+                electronic_percentage="50",
+                electronic_amount=2,
+                user=self.user,
+            )
+        self.assertEqual(loads(sent.call_args.kwargs["data"]), {
+            "settlementPercentage": "80",
+            "settlementAmount": 1,
+            "electronicPercentage": "50",
+            "electronicAmount": 2,
+        })
+
     def test_update_without_fields_sends_an_empty_body(self):
         # the SDK sends the empty body as asked; how the API handles an update with no field is not confirmed yet
         response = fakeResponse(fixture(slug, "PATCH /v2/str-internal-request-scheduler/:id"))

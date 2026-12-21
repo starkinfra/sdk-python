@@ -26,7 +26,7 @@ _resource = {"class": StrInstitution, "name": "StrInstitution"}
 def query(limit=None, codes=None, ispbs=None, search=None, user=None):
     """# Retrieve StrInstitutions
     Receive a generator of StrInstitution objects, the institutions registered as STR participants at the BCB.
-    This route is not paginated: one call returns every matching institution, up to limit.
+    This route is not paginated: one call returns the matching institutions up to limit. Without limit, the API's default applies, so pass limit (up to 10000) to get the whole list.
     ## Parameters (optional):
     - limit [integer, default None]: maximum number of results in the single request. Max = 10000. ex: 5000
     - codes [list of strings, default None]: bank codes (COMPE) to filter by. ex: ["341", "237"]

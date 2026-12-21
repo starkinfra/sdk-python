@@ -51,6 +51,8 @@ class TestStrInternalRequestScheduler(TestCase):
                 configuration[side + "_percentage"] = percentage
             elif amount:
                 configuration[side + "_amount"] = amount
+        if not configuration:
+            self.skipTest("the active scheduler has no configured value to re-send")
         scheduler = starkinfra.strinternalrequestscheduler.update(active.id, **configuration)
         self.assertEqual(active.id, scheduler.id)
         self.assertEqual(active.settlement_percentage, scheduler.settlement_percentage)

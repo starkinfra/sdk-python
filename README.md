@@ -5671,7 +5671,12 @@ elif "credit-note" in event.subscription:
 
 elif "business-identity" in event.subscription:
     print(event.log.identity)
+
+elif event.subscription in ("str-ted-request.in", "str-ted-request.out"):
+    print(event.log.request)
 ```
+
+Note: the "str-notification" subscription has no Log class yet and keeps `event.log` as a dict.
 
 ### Query webhook events
 

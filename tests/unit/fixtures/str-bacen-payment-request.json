@@ -1,0 +1,104 @@
+{
+    "GET /v2/str-bacen-payment-request": {
+        "cursor": null,
+        "requests": [
+            {
+                "accountNumber": null,
+                "accountType": null,
+                "amount": 12050,
+                "bacenId": "20018183202201010000007",
+                "bankCode": "20018183",
+                "branchCode": null,
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR fee",
+                "due": "2022-01-10T23:59:59.999999+00:00",
+                "endToEndId": "SLB20220101000000007",
+                "id": "5981626624917504",
+                "reason": "financialStrFee",
+                "referenceId": null,
+                "referenceTaxId": null,
+                "status": "created",
+                "taxId": "20.018.183/0001-80",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-bacen-payment-request/:id": {
+        "request": {
+            "accountNumber": null,
+            "accountType": null,
+            "amount": 12050,
+            "bacenId": "20018183202201010000007",
+            "bankCode": "20018183",
+            "branchCode": null,
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "STR fee",
+            "due": "2022-01-10T23:59:59.999999+00:00",
+            "endToEndId": "SLB20220101000000007",
+            "id": "5981626624917504",
+            "reason": "financialStrFee",
+            "referenceId": null,
+            "referenceTaxId": null,
+            "status": "created",
+            "taxId": "20.018.183/0001-80",
+            "updated": "2022-01-01T00:00:00.000000+00:00"
+        }
+    },
+    "GET /v2/str-bacen-payment-request/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "accountNumber": null,
+                    "accountType": null,
+                    "amount": 12050,
+                    "bacenId": "20018183202201010000007",
+                    "bankCode": "20018183",
+                    "branchCode": null,
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "STR fee",
+                    "due": "2022-01-10T23:59:59.999999+00:00",
+                    "endToEndId": "SLB20220101000000007",
+                    "id": "5981626624917504",
+                    "reason": "financialStrFee",
+                    "referenceId": null,
+                    "referenceTaxId": null,
+                    "status": "created",
+                    "taxId": "20.018.183/0001-80",
+                    "updated": "2022-01-01T00:00:00.000000+00:00"
+                },
+                "type": "created"
+            }
+        ]
+    },
+    "GET /v2/str-bacen-payment-request/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "request": {
+                "accountNumber": null,
+                "accountType": null,
+                "amount": 12050,
+                "bacenId": "20018183202201010000007",
+                "bankCode": "20018183",
+                "branchCode": null,
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR fee",
+                "due": "2022-01-10T23:59:59.999999+00:00",
+                "endToEndId": "SLB20220101000000007",
+                "id": "5981626624917504",
+                "reason": "financialStrFee",
+                "referenceId": null,
+                "referenceTaxId": null,
+                "status": "created",
+                "taxId": "20.018.183/0001-80",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            },
+            "type": "created"
+        }
+    }
+}

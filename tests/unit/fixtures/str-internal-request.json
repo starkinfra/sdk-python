@@ -1,0 +1,113 @@
+{
+    "POST /v2/str-internal-request": {
+        "message": "Internal request successfully created",
+        "requests": [
+            {
+                "amount": 1000000,
+                "bacenId": null,
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Fund instant account",
+                "endToEndId": null,
+                "externalId": "my-internal-1",
+                "flow": "out",
+                "id": "4786893418053632",
+                "receiverAccountType": "instant",
+                "senderAccountType": "settlement",
+                "status": "created",
+                "tags": [],
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-internal-request": {
+        "cursor": null,
+        "requests": [
+            {
+                "amount": 1000000,
+                "bacenId": "20018183202201010000003",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Fund instant account",
+                "endToEndId": "STR20220101000000003",
+                "externalId": "my-internal-1",
+                "flow": "out",
+                "id": "4786893418053632",
+                "receiverAccountType": "instant",
+                "senderAccountType": "settlement",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-internal-request/:id": {
+        "request": {
+            "amount": 1000000,
+            "bacenId": "20018183202201010000003",
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "Fund instant account",
+            "endToEndId": "STR20220101000000003",
+            "externalId": "my-internal-1",
+            "flow": "out",
+            "id": "4786893418053632",
+            "receiverAccountType": "instant",
+            "senderAccountType": "settlement",
+            "status": "success",
+            "tags": [],
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-internal-request/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 1000000,
+                    "bacenId": "20018183202201010000003",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Fund instant account",
+                    "endToEndId": "STR20220101000000003",
+                    "externalId": "my-internal-1",
+                    "flow": "out",
+                    "id": "4786893418053632",
+                    "receiverAccountType": "instant",
+                    "senderAccountType": "settlement",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-internal-request/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "request": {
+                "amount": 1000000,
+                "bacenId": "20018183202201010000003",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Fund instant account",
+                "endToEndId": "STR20220101000000003",
+                "externalId": "my-internal-1",
+                "flow": "out",
+                "id": "4786893418053632",
+                "receiverAccountType": "instant",
+                "senderAccountType": "settlement",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "POST /v2/str-statement": {
+        "message": "Statement successfully created",
+        "statement": {
+            "after": "2022-01-01T00:00:00+00:00",
+            "before": "2022-01-01T23:59:59+00:00",
+            "chunkCount": 0,
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "finalBalance": null,
+            "id": "9902000000000001",
+            "initialBalance": null,
+            "status": "created",
+            "transactionCount": 0,
+            "type": "settlement",
+            "updated": "2022-01-01T00:00:00.000000+00:00"
+        }
+    },
+    "GET /v2/str-statement": {
+        "cursor": null,
+        "statements": [
+            {
+                "after": "2022-01-01T00:00:00+00:00",
+                "before": "2022-01-01T23:59:59+00:00",
+                "chunkCount": 3,
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "finalBalance": 200003838226,
+                "id": "9902000000000001",
+                "initialBalance": 199998765432,
+                "status": "success",
+                "transactionCount": 1428,
+                "type": "settlement",
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-statement/:id": {
+        "statement": {
+            "after": "2022-01-01T00:00:00+00:00",
+            "before": "2022-01-01T23:59:59+00:00",
+            "chunkCount": 3,
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "finalBalance": 200003838226,
+            "id": "9902000000000001",
+            "initialBalance": 199998765432,
+            "status": "success",
+            "transactionCount": 1428,
+            "type": "settlement",
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    }
+}

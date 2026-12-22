@@ -1,0 +1,123 @@
+{
+    "POST /v2/str-institution-request": {
+        "message": "Institution request successfully created",
+        "requests": [
+            {
+                "amount": 2500000,
+                "bacenId": null,
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Settlement adjustment",
+                "endToEndId": null,
+                "externalId": "my-institution-1",
+                "flow": "out",
+                "id": "5436617009618944",
+                "reason": "settlementCorrection",
+                "receiverBankCode": "60701190",
+                "reconciliationId": "adj-0001",
+                "senderBankCode": "20018183",
+                "status": "created",
+                "tags": [],
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-institution-request": {
+        "cursor": null,
+        "requests": [
+            {
+                "amount": 2500000,
+                "bacenId": "20018183202201010000005",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Settlement adjustment",
+                "endToEndId": "STR20220101000000005",
+                "externalId": "my-institution-1",
+                "flow": "out",
+                "id": "5436617009618944",
+                "reason": "settlementCorrection",
+                "receiverBankCode": "60701190",
+                "reconciliationId": "adj-0001",
+                "senderBankCode": "20018183",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-institution-request/:id": {
+        "request": {
+            "amount": 2500000,
+            "bacenId": "20018183202201010000005",
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "Settlement adjustment",
+            "endToEndId": "STR20220101000000005",
+            "externalId": "my-institution-1",
+            "flow": "out",
+            "id": "5436617009618944",
+            "reason": "settlementCorrection",
+            "receiverBankCode": "60701190",
+            "reconciliationId": "adj-0001",
+            "senderBankCode": "20018183",
+            "status": "success",
+            "tags": [],
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-institution-request/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 2500000,
+                    "bacenId": "20018183202201010000005",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Settlement adjustment",
+                    "endToEndId": "STR20220101000000005",
+                    "externalId": "my-institution-1",
+                    "flow": "out",
+                    "id": "5436617009618944",
+                    "reason": "settlementCorrection",
+                    "receiverBankCode": "60701190",
+                    "reconciliationId": "adj-0001",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-institution-request/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "request": {
+                "amount": 2500000,
+                "bacenId": "20018183202201010000005",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Settlement adjustment",
+                "endToEndId": "STR20220101000000005",
+                "externalId": "my-institution-1",
+                "flow": "out",
+                "id": "5436617009618944",
+                "reason": "settlementCorrection",
+                "receiverBankCode": "60701190",
+                "reconciliationId": "adj-0001",
+                "senderBankCode": "20018183",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

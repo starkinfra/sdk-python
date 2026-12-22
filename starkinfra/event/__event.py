@@ -17,6 +17,17 @@ from ..issuingcard.log.__log import _resource as _issuingcard_log_resource
 from ..issuinginvoice.log.__log import _resource as _issuinginvoice_log_resource
 from ..issuingpurchase.log.__log import _resource as _issuingpurchase_log_resource
 from ..businessidentity.log.__log import _resource as _businessidentity_log_resource
+from ..strtedrequest.log.__log import _resource as _strtedrequest_log_resource
+from ..strtedreversal.log.__log import _resource as _strtedreversal_log_resource
+from ..strinternalrequest.log.__log import _resource as _strinternalrequest_log_resource
+from ..strexternalrequest.log.__log import _resource as _strexternalrequest_log_resource
+from ..strinstitutionrequest.log.__log import _resource as _strinstitutionrequest_log_resource
+from ..strinstitutionreversal.log.__log import _resource as _strinstitutionreversal_log_resource
+from ..strjudicialrequest.log.__log import _resource as _strjudicialrequest_log_resource
+from ..strbacenpayment.log.__log import _resource as _strbacenpayment_log_resource
+from ..strbacenpaymentrequest.log.__log import _resource as _strbacenpaymentrequest_log_resource
+from ..strinternalrequestscheduler.log.__log import _resource as _strinternalrequestscheduler_log_resource
+from ..bacenuserpermissionholmes.log.__log import _resource as _bacenuserpermissionholmes_log_resource
 
 
 _resource_by_subscription = {
@@ -36,6 +47,23 @@ _resource_by_subscription = {
     "issuing-purchase": _issuingpurchase_log_resource,
     "credit-note": _creditnote_log_resource,
     "business-identity": _businessidentity_log_resource,
+    "str-ted-request.in": _strtedrequest_log_resource,
+    "str-ted-request.out": _strtedrequest_log_resource,
+    "str-ted-reversal.in": _strtedreversal_log_resource,
+    "str-ted-reversal.out": _strtedreversal_log_resource,
+    "str-external-request.in": _strexternalrequest_log_resource,
+    "str-external-request.out": _strexternalrequest_log_resource,
+    "str-institution-request.in": _strinstitutionrequest_log_resource,
+    "str-institution-request.out": _strinstitutionrequest_log_resource,
+    "str-institution-reversal.in": _strinstitutionreversal_log_resource,
+    "str-institution-reversal.out": _strinstitutionreversal_log_resource,
+    "str-internal-request.in": _strinternalrequest_log_resource,
+    "str-internal-request.out": _strinternalrequest_log_resource,
+    "str-judicial-request.out": _strjudicialrequest_log_resource,
+    "str-bacen-payment": _strbacenpayment_log_resource,
+    "str-bacen-payment-request": _strbacenpaymentrequest_log_resource,
+    "str-internal-request-scheduler": _strinternalrequestscheduler_log_resource,
+    "bacen-user-permission-holmes": _bacenuserpermissionholmes_log_resource,
 }
 
 
@@ -46,10 +74,10 @@ class Event(Resource):
     list all generated updates on entities.
     ## Attributes (return-only):
     - id [string]: unique id returned when the Event is created. ex: "5656565656565656"
-    - log [Log]: a Log object from one of the subscribed services (PixRequestLog, PixReversalLog)
+    - log [Log]: the Log object of the subscription's resource, such as PixRequestLog or StrTedRequestLog. Subscriptions without a Log class keep a raw dict
     - created [datetime.datetime]: creation datetime for the notification Event. ex: datetime.datetime(2020, 3, 10, 10, 30, 0, 0)
     - is_delivered [bool]: true if the Event has been successfully delivered to the user url. ex: False
-    - subscription [string]: service that triggered this Event. Options: "pix-request.in", "pix-request.out", "pix-reversal.in", "pix-reversal.out", "pix-key", "pix-claim", "pix-infraction", "pix-chargeback", "pix-dispute", "pix-pull-subscription", "pix-pull-request", "issuing-card", "issuing-invoice", "issuing-purchase", "credit-note", "business-identity"
+    - subscription [string]: service that triggered this Event. Options: "pix-request.in", "pix-request.out", "pix-reversal.in", "pix-reversal.out", "pix-key", "pix-claim", "pix-infraction", "pix-chargeback", "pix-dispute", "pix-pull-subscription", "pix-pull-request", "issuing-card", "issuing-invoice", "issuing-purchase", "credit-note", "business-identity", "str-ted-request.in", "str-ted-request.out", "str-ted-reversal.in", "str-ted-reversal.out", "str-external-request.in", "str-external-request.out", "str-institution-request.in", "str-institution-request.out", "str-institution-reversal.in", "str-institution-reversal.out", "str-internal-request.in", "str-internal-request.out", "str-judicial-request.out", "str-bacen-payment", "str-bacen-payment-request", "str-internal-request-scheduler", "bacen-user-permission-holmes". Any subscription without a Log class keeps the log as a raw dict
     - workspace_id [string]: ID of the Workspace that generated this Event. Mostly used when multiple Workspaces have Webhooks registered to the same endpoint. ex: "4545454545454545"
     """
 

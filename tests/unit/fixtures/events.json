@@ -1,0 +1,751 @@
+{
+    "str-ted-request.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615801",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000001",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Invoice 1234",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-ted-1",
+                    "flow": "in",
+                    "id": "5155165527080960",
+                    "metadata": {},
+                    "receiverAccountNumber": "123456",
+                    "receiverAccountType": "checking",
+                    "receiverBankCode": "60701190",
+                    "receiverBranchCode": "0001",
+                    "receiverName": "Arya Stark",
+                    "receiverTaxId": "123.456.789-09",
+                    "senderAccountNumber": "765438",
+                    "senderAccountType": "checking",
+                    "senderBankCode": "20018183",
+                    "senderBranchCode": "1234",
+                    "senderName": "Jamie Lannister",
+                    "senderTaxId": "012.345.678-90",
+                    "status": "success",
+                    "tags": [
+                        "invoice-1234"
+                    ],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-ted-request.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-ted-request.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615802",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000001",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Invoice 1234",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-ted-1",
+                    "flow": "out",
+                    "id": "5155165527080960",
+                    "metadata": {},
+                    "receiverAccountNumber": "123456",
+                    "receiverAccountType": "checking",
+                    "receiverBankCode": "60701190",
+                    "receiverBranchCode": "0001",
+                    "receiverName": "Arya Stark",
+                    "receiverTaxId": "123.456.789-09",
+                    "senderAccountNumber": "765438",
+                    "senderAccountType": "checking",
+                    "senderBankCode": "20018183",
+                    "senderBranchCode": "1234",
+                    "senderName": "Jamie Lannister",
+                    "senderTaxId": "012.345.678-90",
+                    "status": "success",
+                    "tags": [
+                        "invoice-1234"
+                    ],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-ted-request.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-ted-reversal.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615803",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "reversal": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000002",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Wrong account",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-reversal-1",
+                    "flow": "in",
+                    "id": "6280549418565632",
+                    "reason": "invalidAccount",
+                    "receiverBankCode": "60701190",
+                    "returnId": "STR20220101000000002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-ted-reversal.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-ted-reversal.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615804",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "reversal": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000002",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Wrong account",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-reversal-1",
+                    "flow": "out",
+                    "id": "6280549418565632",
+                    "reason": "invalidAccount",
+                    "receiverBankCode": "60701190",
+                    "returnId": "STR20220101000000002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-ted-reversal.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-external-request.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615805",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "accountNumber": "123456",
+                    "accountType": "checking",
+                    "amount": 500000,
+                    "bacenId": "20018183202201010000004",
+                    "bankCode": "20018183",
+                    "branchCode": "0001",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Treasury withdrawal",
+                    "endToEndId": "STR20220101000000004",
+                    "externalId": "my-external-1",
+                    "flow": "in",
+                    "id": "6613931466260480",
+                    "name": "Stark Bank S.A.",
+                    "receiverBankCode": "60701190",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "taxId": "20.018.183/0001-80",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-external-request.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-external-request.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615806",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "accountNumber": "123456",
+                    "accountType": "checking",
+                    "amount": 500000,
+                    "bacenId": "20018183202201010000004",
+                    "bankCode": "20018183",
+                    "branchCode": "0001",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Treasury withdrawal",
+                    "endToEndId": "STR20220101000000004",
+                    "externalId": "my-external-1",
+                    "flow": "out",
+                    "id": "6613931466260480",
+                    "name": "Stark Bank S.A.",
+                    "receiverBankCode": "60701190",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "taxId": "20.018.183/0001-80",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-external-request.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-institution-request.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615807",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 2500000,
+                    "bacenId": "20018183202201010000005",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Settlement adjustment",
+                    "endToEndId": "STR20220101000000005",
+                    "externalId": "my-institution-1",
+                    "flow": "in",
+                    "id": "5436617009618944",
+                    "reason": "settlementCorrection",
+                    "receiverBankCode": "60701190",
+                    "reconciliationId": "adj-0001",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-institution-request.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-institution-request.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615808",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 2500000,
+                    "bacenId": "20018183202201010000005",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Settlement adjustment",
+                    "endToEndId": "STR20220101000000005",
+                    "externalId": "my-institution-1",
+                    "flow": "out",
+                    "id": "5436617009618944",
+                    "reason": "settlementCorrection",
+                    "receiverBankCode": "60701190",
+                    "reconciliationId": "adj-0001",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-institution-request.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-institution-reversal.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615809",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "reversal": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000002",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Wrong account",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-reversal-1",
+                    "flow": "in",
+                    "id": "6280549418565632",
+                    "reason": "invalidAccount",
+                    "receiverBankCode": "60701190",
+                    "returnId": "STR20220101000000002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-institution-reversal.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-institution-reversal.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615810",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "reversal": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000002",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Wrong account",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-reversal-1",
+                    "flow": "out",
+                    "id": "6280549418565632",
+                    "reason": "invalidAccount",
+                    "receiverBankCode": "60701190",
+                    "returnId": "STR20220101000000002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-institution-reversal.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-internal-request.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615811",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 1000000,
+                    "bacenId": "20018183202201010000003",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Fund instant account",
+                    "endToEndId": "STR20220101000000003",
+                    "externalId": "my-internal-1",
+                    "flow": "in",
+                    "id": "4786893418053632",
+                    "receiverAccountType": "instant",
+                    "senderAccountType": "settlement",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-internal-request.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-internal-request.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615812",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 1000000,
+                    "bacenId": "20018183202201010000003",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Fund instant account",
+                    "endToEndId": "STR20220101000000003",
+                    "externalId": "my-internal-1",
+                    "flow": "out",
+                    "id": "4786893418053632",
+                    "receiverAccountType": "instant",
+                    "senderAccountType": "settlement",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-internal-request.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-judicial-request.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615813",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 3200000,
+                    "bacenId": "20018183202201010000006",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Court order 0001234",
+                    "endToEndId": "STR20220101000000006",
+                    "externalId": "my-judicial-1",
+                    "flow": "out",
+                    "id": "4520103478542336",
+                    "receiverBankCode": "00000000",
+                    "reconciliationId": "0001234567890",
+                    "senderAccountNumber": "765438",
+                    "senderAccountType": "checking",
+                    "senderBankCode": "20018183",
+                    "senderBranchCode": "1234",
+                    "senderName": "Jamie Lannister",
+                    "senderTaxId": "012.345.678-90",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-judicial-request.out",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-bacen-payment": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615814",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "payment": {
+                    "amount": 12050,
+                    "bacenId": "20018183202201010000008",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "STR fee",
+                    "endToEndId": "STR20220101000000008",
+                    "externalId": "my-bacen-payment-1",
+                    "id": "6755684520968192",
+                    "originalEndToEndId": "SLB20220101000000007",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-bacen-payment",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-bacen-payment-request": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615815",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "accountNumber": null,
+                    "accountType": null,
+                    "amount": 12050,
+                    "bacenId": "20018183202201010000007",
+                    "bankCode": "20018183",
+                    "branchCode": null,
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "STR fee",
+                    "due": "2022-01-10T23:59:59.999999+00:00",
+                    "endToEndId": "SLB20220101000000007",
+                    "id": "5981626624917504",
+                    "reason": "financialStrFee",
+                    "referenceId": null,
+                    "referenceTaxId": null,
+                    "status": "created",
+                    "taxId": "20.018.183/0001-80",
+                    "updated": "2022-01-01T00:00:00.000000+00:00"
+                },
+                "type": "created"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-bacen-payment-request",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-notification": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615816",
+            "log": {
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR session opened",
+                "id": "4644337115725824",
+                "metadata": {},
+                "referenceDate": "2022-01-01",
+                "type": "strOpen",
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:00.000000+00:00",
+            "subscription": "str-notification",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-internal-request-scheduler": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615817",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "scheduler": {
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "electronicAmount": 1000000,
+                    "electronicPercentage": "",
+                    "id": "5629499534213120",
+                    "settlementAmount": 0,
+                    "settlementPercentage": "80",
+                    "status": "active",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "active"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "str-internal-request-scheduler",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "bacen-user-permission-holmes": {
+        "event": {
+            "attempt": 0,
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615818",
+            "log": {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "holmes": {
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "id": "5203062548709376",
+                    "permissions": [
+                        {
+                            "result": "allowed",
+                            "type": "account"
+                        },
+                        {
+                            "result": "notAllowed",
+                            "type": "representative"
+                        }
+                    ],
+                    "result": "found",
+                    "status": "solved",
+                    "tags": [],
+                    "taxId": "012.345.678-90",
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "id": "5718398139318272",
+                "type": "solved"
+            },
+            "nextAttemptTime": "2022-01-01T00:00:02.000000+00:00",
+            "subscription": "bacen-user-permission-holmes",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-external-reversal.in": {
+        "event": {
+            "attempt": 0,
+            "created": "2026-11-25T15:00:12.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615819",
+            "log": {
+                "created": "2026-11-25T15:00:12.000000+00:00",
+                "errors": [],
+                "id": "5733953138851840",
+                "reversal": {
+                    "amount": 1500,
+                    "bacenId": "20018183202611250001",
+                    "bankCode": "20018183",
+                    "created": "2026-11-25T14:59:58.000000+00:00",
+                    "description": "Supplier payment",
+                    "endToEndId": "20018183202611250001",
+                    "externalId": "my-external-id-1",
+                    "flow": "in",
+                    "id": "5155165527080960",
+                    "reason": "invalidAccountForOperation",
+                    "receiverBankCode": "00000000",
+                    "returnId": "20018183202611250002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [
+                        "invoice-123"
+                    ],
+                    "updated": "2026-11-25T15:00:12.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2026-11-25T15:00:12.000000+00:00",
+            "subscription": "str-external-reversal.in",
+            "workspaceId": "4019167990849536"
+        }
+    },
+    "str-external-reversal.out": {
+        "event": {
+            "attempt": 0,
+            "created": "2026-11-25T15:00:12.000000+00:00",
+            "delivered": null,
+            "deliveredTo": [],
+            "dependencyId": null,
+            "id": "5719405850615820",
+            "log": {
+                "created": "2026-11-25T15:00:12.000000+00:00",
+                "errors": [],
+                "id": "5733953138851840",
+                "reversal": {
+                    "amount": 1500,
+                    "bacenId": "20018183202611250001",
+                    "bankCode": "20018183",
+                    "created": "2026-11-25T14:59:58.000000+00:00",
+                    "description": "Supplier payment",
+                    "endToEndId": "20018183202611250001",
+                    "externalId": "my-external-id-1",
+                    "flow": "out",
+                    "id": "5155165527080960",
+                    "reason": "invalidAccountForOperation",
+                    "receiverBankCode": "00000000",
+                    "returnId": "20018183202611250002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [
+                        "invoice-123"
+                    ],
+                    "updated": "2026-11-25T15:00:12.000000+00:00"
+                },
+                "type": "success"
+            },
+            "nextAttemptTime": "2026-11-25T15:00:12.000000+00:00",
+            "subscription": "str-external-reversal.out",
+            "workspaceId": "4019167990849536"
+        }
+    }
+}

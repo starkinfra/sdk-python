@@ -1,0 +1,98 @@
+{
+    "POST /v2/str-bacen-payment": {
+        "message": "Bacen payment successfully created",
+        "payments": [
+            {
+                "amount": 12050,
+                "bacenId": null,
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR fee",
+                "endToEndId": null,
+                "externalId": "my-bacen-payment-1",
+                "id": "6755684520968192",
+                "originalEndToEndId": "SLB20220101000000007",
+                "status": "created",
+                "tags": [],
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-bacen-payment": {
+        "cursor": null,
+        "payments": [
+            {
+                "amount": 12050,
+                "bacenId": "20018183202201010000008",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR fee",
+                "endToEndId": "STR20220101000000008",
+                "externalId": "my-bacen-payment-1",
+                "id": "6755684520968192",
+                "originalEndToEndId": "SLB20220101000000007",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-bacen-payment/:id": {
+        "payment": {
+            "amount": 12050,
+            "bacenId": "20018183202201010000008",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "STR fee",
+            "endToEndId": "STR20220101000000008",
+            "externalId": "my-bacen-payment-1",
+            "id": "6755684520968192",
+            "originalEndToEndId": "SLB20220101000000007",
+            "status": "success",
+            "tags": [],
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-bacen-payment/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "payment": {
+                    "amount": 12050,
+                    "bacenId": "20018183202201010000008",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "STR fee",
+                    "endToEndId": "STR20220101000000008",
+                    "externalId": "my-bacen-payment-1",
+                    "id": "6755684520968192",
+                    "originalEndToEndId": "SLB20220101000000007",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-bacen-payment/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "payment": {
+                "amount": 12050,
+                "bacenId": "20018183202201010000008",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "STR fee",
+                "endToEndId": "STR20220101000000008",
+                "externalId": "my-bacen-payment-1",
+                "id": "6755684520968192",
+                "originalEndToEndId": "SLB20220101000000007",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

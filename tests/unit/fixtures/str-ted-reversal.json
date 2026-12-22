@@ -1,0 +1,123 @@
+{
+    "POST /v2/str-ted-reversal": {
+        "message": "TED reversal successfully created",
+        "reversals": [
+            {
+                "amount": 150000,
+                "bacenId": null,
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Wrong account",
+                "endToEndId": "STR20220101000000009",
+                "externalId": "my-reversal-1",
+                "flow": "out",
+                "id": "6280549418565632",
+                "reason": "invalidAccount",
+                "receiverBankCode": "60701190",
+                "returnId": null,
+                "senderBankCode": "20018183",
+                "status": "created",
+                "tags": [],
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-ted-reversal": {
+        "cursor": null,
+        "reversals": [
+            {
+                "amount": 150000,
+                "bacenId": "20018183202201010000002",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Wrong account",
+                "endToEndId": "STR20220101000000009",
+                "externalId": "my-reversal-1",
+                "flow": "out",
+                "id": "6280549418565632",
+                "reason": "invalidAccount",
+                "receiverBankCode": "60701190",
+                "returnId": "STR20220101000000002",
+                "senderBankCode": "20018183",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-ted-reversal/:id": {
+        "reversal": {
+            "amount": 150000,
+            "bacenId": "20018183202201010000002",
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "Wrong account",
+            "endToEndId": "STR20220101000000009",
+            "externalId": "my-reversal-1",
+            "flow": "out",
+            "id": "6280549418565632",
+            "reason": "invalidAccount",
+            "receiverBankCode": "60701190",
+            "returnId": "STR20220101000000002",
+            "senderBankCode": "20018183",
+            "status": "success",
+            "tags": [],
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-ted-reversal/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "reversal": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000002",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Wrong account",
+                    "endToEndId": "STR20220101000000009",
+                    "externalId": "my-reversal-1",
+                    "flow": "out",
+                    "id": "6280549418565632",
+                    "reason": "invalidAccount",
+                    "receiverBankCode": "60701190",
+                    "returnId": "STR20220101000000002",
+                    "senderBankCode": "20018183",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-ted-reversal/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "reversal": {
+                "amount": 150000,
+                "bacenId": "20018183202201010000002",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Wrong account",
+                "endToEndId": "STR20220101000000009",
+                "externalId": "my-reversal-1",
+                "flow": "out",
+                "id": "6280549418565632",
+                "reason": "invalidAccount",
+                "receiverBankCode": "60701190",
+                "returnId": "STR20220101000000002",
+                "senderBankCode": "20018183",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

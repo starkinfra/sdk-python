@@ -1,0 +1,143 @@
+{
+    "POST /v2/str-judicial-request": {
+        "message": "Judicial request successfully created",
+        "requests": [
+            {
+                "amount": 3200000,
+                "bacenId": null,
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Court order 0001234",
+                "endToEndId": null,
+                "externalId": "my-judicial-1",
+                "flow": "out",
+                "id": "4520103478542336",
+                "receiverBankCode": "00000000",
+                "reconciliationId": "0001234567890",
+                "senderAccountNumber": "765438",
+                "senderAccountType": "checking",
+                "senderBankCode": "20018183",
+                "senderBranchCode": "1234",
+                "senderName": "Jamie Lannister",
+                "senderTaxId": "012.345.678-90",
+                "status": "created",
+                "tags": [],
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-judicial-request": {
+        "cursor": null,
+        "requests": [
+            {
+                "amount": 3200000,
+                "bacenId": "20018183202201010000006",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Court order 0001234",
+                "endToEndId": "STR20220101000000006",
+                "externalId": "my-judicial-1",
+                "flow": "out",
+                "id": "4520103478542336",
+                "receiverBankCode": "00000000",
+                "reconciliationId": "0001234567890",
+                "senderAccountNumber": "765438",
+                "senderAccountType": "checking",
+                "senderBankCode": "20018183",
+                "senderBranchCode": "1234",
+                "senderName": "Jamie Lannister",
+                "senderTaxId": "012.345.678-90",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-judicial-request/:id": {
+        "request": {
+            "amount": 3200000,
+            "bacenId": "20018183202201010000006",
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "Court order 0001234",
+            "endToEndId": "STR20220101000000006",
+            "externalId": "my-judicial-1",
+            "flow": "out",
+            "id": "4520103478542336",
+            "receiverBankCode": "00000000",
+            "reconciliationId": "0001234567890",
+            "senderAccountNumber": "765438",
+            "senderAccountType": "checking",
+            "senderBankCode": "20018183",
+            "senderBranchCode": "1234",
+            "senderName": "Jamie Lannister",
+            "senderTaxId": "012.345.678-90",
+            "status": "success",
+            "tags": [],
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-judicial-request/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 3200000,
+                    "bacenId": "20018183202201010000006",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Court order 0001234",
+                    "endToEndId": "STR20220101000000006",
+                    "externalId": "my-judicial-1",
+                    "flow": "out",
+                    "id": "4520103478542336",
+                    "receiverBankCode": "00000000",
+                    "reconciliationId": "0001234567890",
+                    "senderAccountNumber": "765438",
+                    "senderAccountType": "checking",
+                    "senderBankCode": "20018183",
+                    "senderBranchCode": "1234",
+                    "senderName": "Jamie Lannister",
+                    "senderTaxId": "012.345.678-90",
+                    "status": "success",
+                    "tags": [],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-judicial-request/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "request": {
+                "amount": 3200000,
+                "bacenId": "20018183202201010000006",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Court order 0001234",
+                "endToEndId": "STR20220101000000006",
+                "externalId": "my-judicial-1",
+                "flow": "out",
+                "id": "4520103478542336",
+                "receiverBankCode": "00000000",
+                "reconciliationId": "0001234567890",
+                "senderAccountNumber": "765438",
+                "senderAccountType": "checking",
+                "senderBankCode": "20018183",
+                "senderBranchCode": "1234",
+                "senderName": "Jamie Lannister",
+                "senderTaxId": "012.345.678-90",
+                "status": "success",
+                "tags": [],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

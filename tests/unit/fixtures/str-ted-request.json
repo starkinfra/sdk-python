@@ -1,0 +1,178 @@
+{
+    "POST /v2/str-ted-request": {
+        "message": "TED request successfully created",
+        "requests": [
+            {
+                "amount": 150000,
+                "bacenId": null,
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Invoice 1234",
+                "endToEndId": null,
+                "externalId": "my-ted-1",
+                "flow": "out",
+                "id": "5155165527080960",
+                "metadata": {},
+                "receiverAccountNumber": "123456",
+                "receiverAccountType": "checking",
+                "receiverBankCode": "60701190",
+                "receiverBranchCode": "0001",
+                "receiverName": "Arya Stark",
+                "receiverTaxId": "123.456.789-09",
+                "senderAccountNumber": "765438",
+                "senderAccountType": "checking",
+                "senderBankCode": "20018183",
+                "senderBranchCode": "1234",
+                "senderName": "Jamie Lannister",
+                "senderTaxId": "012.345.678-90",
+                "status": "created",
+                "tags": [
+                    "invoice-1234"
+                ],
+                "updated": "2022-01-01T00:00:00.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-ted-request": {
+        "cursor": null,
+        "requests": [
+            {
+                "amount": 150000,
+                "bacenId": "20018183202201010000001",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Invoice 1234",
+                "endToEndId": "STR20220101000000001",
+                "externalId": "my-ted-1",
+                "flow": "out",
+                "id": "5155165527080960",
+                "metadata": {},
+                "receiverAccountNumber": "123456",
+                "receiverAccountType": "checking",
+                "receiverBankCode": "60701190",
+                "receiverBranchCode": "0001",
+                "receiverName": "Arya Stark",
+                "receiverTaxId": "123.456.789-09",
+                "senderAccountNumber": "765438",
+                "senderAccountType": "checking",
+                "senderBankCode": "20018183",
+                "senderBranchCode": "1234",
+                "senderName": "Jamie Lannister",
+                "senderTaxId": "012.345.678-90",
+                "status": "success",
+                "tags": [
+                    "invoice-1234"
+                ],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            }
+        ]
+    },
+    "GET /v2/str-ted-request/:id": {
+        "request": {
+            "amount": 150000,
+            "bacenId": "20018183202201010000001",
+            "bankCode": "20018183",
+            "created": "2022-01-01T00:00:00.000000+00:00",
+            "description": "Invoice 1234",
+            "endToEndId": "STR20220101000000001",
+            "externalId": "my-ted-1",
+            "flow": "out",
+            "id": "5155165527080960",
+            "metadata": {},
+            "receiverAccountNumber": "123456",
+            "receiverAccountType": "checking",
+            "receiverBankCode": "60701190",
+            "receiverBranchCode": "0001",
+            "receiverName": "Arya Stark",
+            "receiverTaxId": "123.456.789-09",
+            "senderAccountNumber": "765438",
+            "senderAccountType": "checking",
+            "senderBankCode": "20018183",
+            "senderBranchCode": "1234",
+            "senderName": "Jamie Lannister",
+            "senderTaxId": "012.345.678-90",
+            "status": "success",
+            "tags": [
+                "invoice-1234"
+            ],
+            "updated": "2022-01-01T00:00:02.000000+00:00"
+        }
+    },
+    "GET /v2/str-ted-request/log": {
+        "cursor": null,
+        "logs": [
+            {
+                "created": "2022-01-01T00:00:02.000000+00:00",
+                "errors": [],
+                "id": "5718398139318272",
+                "request": {
+                    "amount": 150000,
+                    "bacenId": "20018183202201010000001",
+                    "bankCode": "20018183",
+                    "created": "2022-01-01T00:00:00.000000+00:00",
+                    "description": "Invoice 1234",
+                    "endToEndId": "STR20220101000000001",
+                    "externalId": "my-ted-1",
+                    "flow": "out",
+                    "id": "5155165527080960",
+                    "metadata": {},
+                    "receiverAccountNumber": "123456",
+                    "receiverAccountType": "checking",
+                    "receiverBankCode": "60701190",
+                    "receiverBranchCode": "0001",
+                    "receiverName": "Arya Stark",
+                    "receiverTaxId": "123.456.789-09",
+                    "senderAccountNumber": "765438",
+                    "senderAccountType": "checking",
+                    "senderBankCode": "20018183",
+                    "senderBranchCode": "1234",
+                    "senderName": "Jamie Lannister",
+                    "senderTaxId": "012.345.678-90",
+                    "status": "success",
+                    "tags": [
+                        "invoice-1234"
+                    ],
+                    "updated": "2022-01-01T00:00:02.000000+00:00"
+                },
+                "type": "success"
+            }
+        ]
+    },
+    "GET /v2/str-ted-request/log/:id": {
+        "log": {
+            "created": "2022-01-01T00:00:02.000000+00:00",
+            "errors": [],
+            "id": "5718398139318272",
+            "request": {
+                "amount": 150000,
+                "bacenId": "20018183202201010000001",
+                "bankCode": "20018183",
+                "created": "2022-01-01T00:00:00.000000+00:00",
+                "description": "Invoice 1234",
+                "endToEndId": "STR20220101000000001",
+                "externalId": "my-ted-1",
+                "flow": "out",
+                "id": "5155165527080960",
+                "metadata": {},
+                "receiverAccountNumber": "123456",
+                "receiverAccountType": "checking",
+                "receiverBankCode": "60701190",
+                "receiverBranchCode": "0001",
+                "receiverName": "Arya Stark",
+                "receiverTaxId": "123.456.789-09",
+                "senderAccountNumber": "765438",
+                "senderAccountType": "checking",
+                "senderBankCode": "20018183",
+                "senderBranchCode": "1234",
+                "senderName": "Jamie Lannister",
+                "senderTaxId": "012.345.678-90",
+                "status": "success",
+                "tags": [
+                    "invoice-1234"
+                ],
+                "updated": "2022-01-01T00:00:02.000000+00:00"
+            },
+            "type": "success"
+        }
+    }
+}

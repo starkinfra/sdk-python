@@ -64,6 +64,22 @@ This SDK version is compatible with the Stark Infra API v2.
         - [PixPullSubscription](#create-pixpullsubscriptions): Set up recurring Pix debit authorizations
         - [PixPullRequest](#create-pixpullrequests): Trigger automatic Pix debits against a subscription
         - [PixInternalTransactionReport](#create-pixinternaltransactionreports): Report internal transactions to the Central Bank
+    - [STR](#str)
+        - [StrTedRequest](#create-strtedrequests): Send TED transfers through STR
+        - [StrTedReversal](#create-strtedreversals): Reverse TED transfers received through STR
+        - [StrInternalRequest](#create-strinternalrequests): Move funds between your treasury accounts
+        - [StrExternalRequest](#create-strexternalrequests): Send funds from your settlement account to a client account at another institution
+        - [StrInstitutionRequest](#create-strinstitutionrequests): Transfer funds to another participant for an operational reason
+        - [StrInstitutionReversal](#create-strinstitutionreversals): Reverse institution requests received through STR
+        - [StrJudicialRequest](#create-strjudicialrequests): Register judicial deposits ordered by a court decision
+        - [StrBacenPayment](#create-strbacenpayments): Pay charges the BCB issued to your institution
+        - [StrBacenPaymentRequest](#query-strbacenpaymentrequests): Read the charges the BCB issued to your institution
+        - [StrBalance](#query-strbalances): Read the balances of your treasury accounts at the BCB
+        - [StrNotification](#query-strnotifications): Read the operational events STR publishes to your institution
+        - [StrStatement](#create-a-strstatement): Request the statement of your treasury accounts at the BCB
+        - [StrInternalRequestScheduler](#create-a-strinternalrequestscheduler): Schedule the automatic movement of funds between your treasury accounts
+        - [BacenUserPermissionHolmes](#create-bacenuserpermissionholmes): Ask the BCB which permissions a tax id holds
+        - [StrInstitution](#query-strinstitutions): Read the institutions registered as STR participants at the BCB
     - [Ledger](#ledger)
         - [Ledger](#create-ledgers): Track the balance of a given amount
         - [LedgerTransaction](#create-ledgertransactions): Move amounts in and out of a Ledger
@@ -3278,6 +3294,1173 @@ log = starkinfra.pixinternaltransactionreport.log.get("5155165527080960")
 print(log)
 ```
 
+## STR
+
+### Create StrTedRequests
+
+You can create a TED request to send money to an account in any institution registered at the BCB.
+It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+requests = starkinfra.strtedrequest.create([
+    starkinfra.StrTedRequest(
+        amount=150000,  # (R$ 1,500.00)
+        external_id="my-ted-1",  # so we can block anything you send twice by mistake
+        sender_account_number="76543-8",
+        sender_branch_code="1234",
+        sender_account_type="checking",
+        sender_name="Jamie Lannister",
+        sender_tax_id="012.345.678-90",
+        receiver_bank_code="341",
+        receiver_account_number="12345-6",
+        receiver_branch_code="0001",
+        receiver_account_type="checking",
+        receiver_name="Arya Stark",
+        receiver_tax_id="123.456.789-09",
+        description="Invoice 1234",
+        tags=["invoice-1234"],
+    )
+])
+
+for request in requests:
+    print(request)
+```
+
+**Note**: Instead of using StrTedRequest objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the TED request already exists: do not create it again with a new external_id. Call `starkinfra.strtedrequest.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrTedRequests
+
+You can query multiple TED requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strtedrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["invoice-1234"],
+    end_to_end_ids=["STR20220101000000001"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrTedRequest
+
+After its creation, information on a TED request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strtedrequest.get("5155165527080960")
+
+print(request)
+```
+
+### Query StrTedRequest logs
+
+You can query TED request logs to better understand TED request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strtedrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrTedRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strtedrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrTedReversals
+
+You can reverse a TED your institution received, fully or partially, using a StrTedReversal.
+The original operation is identified by its end_to_end_id:
+
+```python
+import starkinfra
+
+reversals = starkinfra.strtedreversal.create([
+    starkinfra.StrTedReversal(
+        amount=150000,  # (R$ 1,500.00)
+        external_id="my-reversal-1",  # so we can block anything you send twice by mistake
+        end_to_end_id="STR20220101000000001",
+        reason="invalidAccount",
+        description="Wrong account",
+        tags=["reversals"],
+    )
+])
+
+for reversal in reversals:
+    print(reversal)
+```
+
+**Note**: Instead of using StrTedReversal objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the TED reversal already exists: do not create it again with a new external_id. Call `starkinfra.strtedreversal.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrTedReversals
+
+You can query multiple TED reversals according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+reversals = starkinfra.strtedreversal.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    end_to_end_ids=["STR20220101000000001"],
+)
+
+for reversal in reversals:
+    print(reversal)
+```
+
+### Get a StrTedReversal
+
+After its creation, information on a TED reversal may be retrieved by its id.
+
+```python
+import starkinfra
+
+reversal = starkinfra.strtedreversal.get("6280549418565632")
+
+print(reversal)
+```
+
+### Query StrTedReversal logs
+
+You can query TED reversal logs to better understand their life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strtedreversal.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrTedReversal log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strtedreversal.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrInternalRequests
+
+You can move funds between your own treasury accounts at the BCB (electronic, settlement and instant) using a StrInternalRequest.
+The sender_account_type and receiver_account_type must be different. It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+requests = starkinfra.strinternalrequest.create([
+    starkinfra.StrInternalRequest(
+        amount=1000000,  # (R$ 10,000.00)
+        external_id="my-internal-1",  # so we can block anything you send twice by mistake
+        sender_account_type="settlement",
+        receiver_account_type="instant",
+        description="Fund instant account",
+        tags=["treasury"],
+    )
+])
+
+for request in requests:
+    print(request)
+```
+
+**Note**: Instead of using StrInternalRequest objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the internal request already exists: do not create it again with a new external_id. Call `starkinfra.strinternalrequest.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrInternalRequests
+
+You can query multiple internal requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strinternalrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["treasury"],
+    end_to_end_ids=["STR20220101000000003"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrInternalRequest
+
+After its creation, information on an internal request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strinternalrequest.get("4786893418053632")
+
+print(request)
+```
+
+### Query StrInternalRequest logs
+
+You can query internal request logs to better understand internal request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strinternalrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrInternalRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strinternalrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrExternalRequests
+
+You can send funds from your settlement account to a client account held at another institution using a StrExternalRequest.
+The bank_code is the institution of the client account and must be registered at the BCB. It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+requests = starkinfra.strexternalrequest.create([
+    starkinfra.StrExternalRequest(
+        amount=500000,  # (R$ 5,000.00)
+        external_id="my-external-1",  # so we can block anything you send twice by mistake
+        bank_code="341",
+        account_number="12345-6",
+        branch_code="0001",
+        account_type="checking",
+        name="Stark Bank S.A.",
+        tax_id="20.018.183/0001-80",
+        description="Treasury withdrawal",
+        tags=["treasury"],
+    )
+])
+
+for request in requests:
+    print(request)
+```
+
+On returned entities, bank_code is your institution's ISPB and the destination is in receiver_bank_code: never rebuild a request from a returned entity's bank_code.
+
+**Note**: Instead of using StrExternalRequest objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the external request already exists: do not create it again with a new external_id. Call `starkinfra.strexternalrequest.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrExternalRequests
+
+You can query multiple external requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strexternalrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["treasury"],
+    end_to_end_ids=["STR20220101000000004"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrExternalRequest
+
+After its creation, information on an external request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strexternalrequest.get("6613931466260480")
+
+print(request)
+```
+
+### Query StrExternalRequest logs
+
+You can query external request logs to better understand external request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strexternalrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrExternalRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strexternalrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrInstitutionRequests
+
+You can transfer funds from your settlement account directly to another participant, for an operational reason, using a StrInstitutionRequest.
+The bank_code is the receiving institution and must be registered at the BCB. It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+requests = starkinfra.strinstitutionrequest.create([
+    starkinfra.StrInstitutionRequest(
+        amount=2500000,  # (R$ 25,000.00)
+        external_id="my-institution-1",  # so we can block anything you send twice by mistake
+        bank_code="341",
+        reason="settlementCorrection",
+        reconciliation_id="adj-0001",
+        description="Settlement adjustment",
+        tags=["settlement"],
+    )
+])
+
+for request in requests:
+    print(request)
+```
+
+On returned entities, bank_code is your institution's ISPB and the destination is in receiver_bank_code: never rebuild a request from a returned entity's bank_code.
+
+**Note**: Instead of using StrInstitutionRequest objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the institution request already exists: do not create it again with a new external_id. Call `starkinfra.strinstitutionrequest.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrInstitutionRequests
+
+You can query multiple institution requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strinstitutionrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["settlement"],
+    end_to_end_ids=["STR20220101000000005"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrInstitutionRequest
+
+After its creation, information on an institution request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strinstitutionrequest.get("5436617009618944")
+
+print(request)
+```
+
+### Query StrInstitutionRequest logs
+
+You can query institution request logs to better understand institution request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strinstitutionrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrInstitutionRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strinstitutionrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrInstitutionReversals
+
+You can reverse an institution request your institution received, fully or partially, using a StrInstitutionReversal.
+The original operation is identified by its end_to_end_id:
+
+```python
+import starkinfra
+
+reversals = starkinfra.strinstitutionreversal.create([
+    starkinfra.StrInstitutionReversal(
+        amount=150000,  # (R$ 1,500.00)
+        external_id="my-reversal-1",  # so we can block anything you send twice by mistake
+        end_to_end_id="STR20220101000000001",
+        reason="invalidAccount",
+        description="Wrong account",
+        tags=["reversals"],
+    )
+])
+
+for reversal in reversals:
+    print(reversal)
+```
+
+**Note**: Instead of using StrInstitutionReversal objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the institution reversal already exists: do not create it again with a new external_id. Call `starkinfra.strinstitutionreversal.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrInstitutionReversals
+
+You can query multiple institution reversals according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+reversals = starkinfra.strinstitutionreversal.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    end_to_end_ids=["STR20220101000000001"],
+)
+
+for reversal in reversals:
+    print(reversal)
+```
+
+### Get a StrInstitutionReversal
+
+After its creation, information on an institution reversal may be retrieved by its id.
+
+```python
+import starkinfra
+
+reversal = starkinfra.strinstitutionreversal.get("6280549418565632")
+
+print(reversal)
+```
+
+### Query StrInstitutionReversal logs
+
+You can query institution reversal logs to better understand their life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strinstitutionreversal.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrInstitutionReversal log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strinstitutionreversal.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrJudicialRequests
+
+You can register a judicial deposit ordered by a court decision using a StrJudicialRequest.
+The receiver_bank_code must be registered at the BCB. It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+requests = starkinfra.strjudicialrequest.create([
+    starkinfra.StrJudicialRequest(
+        amount=3200000,  # (R$ 32,000.00)
+        external_id="my-judicial-1",  # so we can block anything you send twice by mistake
+        reconciliation_id="0001234567890",
+        sender_name="Jamie Lannister",
+        sender_tax_id="012.345.678-90",
+        receiver_bank_code="001",
+        sender_account_number="76543-8",
+        sender_branch_code="1234",
+        sender_account_type="checking",
+        description="Court order 0001234",
+        tags=["court-order"],
+    )
+])
+
+for request in requests:
+    print(request)
+```
+
+**Note**: Instead of using StrJudicialRequest objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the judicial request already exists: do not create it again with a new external_id. Call `starkinfra.strjudicialrequest.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrJudicialRequests
+
+You can query multiple judicial requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strjudicialrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["court-order"],
+    end_to_end_ids=["STR20220101000000006"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrJudicialRequest
+
+After its creation, information on a judicial request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strjudicialrequest.get("4520103478542336")
+
+print(request)
+```
+
+### Query StrJudicialRequest logs
+
+You can query judicial request logs to better understand judicial request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strjudicialrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrJudicialRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strjudicialrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create StrBacenPayments
+
+You can pay a charge the BCB issued to your institution using a StrBacenPayment.
+Identify the charge by the end_to_end_id of its StrBacenPaymentRequest, sent as original_end_to_end_id.
+It is created with status "created" and queued for delivery to STR:
+
+```python
+import starkinfra
+
+payments = starkinfra.strbacenpayment.create([
+    starkinfra.StrBacenPayment(
+        amount=12050,  # (R$ 120.50)
+        original_end_to_end_id="SLB20220101000000007",
+        external_id="my-bacen-payment-1",  # so we can block anything you send twice by mistake
+        description="STR fee",
+        tags=["fees"],
+    )
+])
+
+for payment in payments:
+    print(payment)
+```
+
+**Note**: Instead of using StrBacenPayment objects, you can also pass each element in dictionary format
+
+**Note**: After an unknown error, repeat the call with the same external_id. A repeatedExternalId answer on a retry means the Bacen payment already exists: do not create it again with a new external_id. Call `starkinfra.strbacenpayment.query(external_ids=[...])` with the batch's external_ids to see which were created, and resend only the missing ones, with their same external_ids.
+
+### Query StrBacenPayments
+
+You can query multiple Bacen payments according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+payments = starkinfra.strbacenpayment.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["success"],
+    tags=["fees"],
+    end_to_end_ids=["STR20220101000000008"],
+)
+
+for payment in payments:
+    print(payment)
+```
+
+### Get a StrBacenPayment
+
+After its creation, information on a Bacen payment may be retrieved by its id.
+
+```python
+import starkinfra
+
+payment = starkinfra.strbacenpayment.get("6755684520968192")
+
+print(payment)
+```
+
+### Query StrBacenPayment logs
+
+You can query Bacen payment logs to better understand Bacen payment life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strbacenpayment.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["success"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrBacenPayment log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strbacenpayment.log.get("5718398139318272")
+
+print(log)
+```
+
+### Query StrBacenPaymentRequests
+
+A StrBacenPaymentRequest is a charge the BCB issues to your institution. It is created by inbound STR messages, so it is read only.
+Pay it with a StrBacenPayment. You can query multiple Bacen payment requests according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+requests = starkinfra.strbacenpaymentrequest.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["created"],
+    end_to_end_ids=["SLB20220101000000007"],
+)
+
+for request in requests:
+    print(request)
+```
+
+### Get a StrBacenPaymentRequest
+
+Information on a Bacen payment request may be retrieved by its id.
+
+```python
+import starkinfra
+
+request = starkinfra.strbacenpaymentrequest.get("5981626624917504")
+
+print(request)
+```
+
+### Query StrBacenPaymentRequest logs
+
+You can query Bacen payment request logs to better understand Bacen payment request life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strbacenpaymentrequest.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["created"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrBacenPaymentRequest log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strbacenpaymentrequest.log.get("5718398139318272")
+
+print(log)
+```
+
+### Query StrBalances
+
+A StrBalance is the current balance of one of your treasury accounts at the BCB: settlement or electronic.
+It is read only, and the route is not paginated: it returns every account at once.
+
+```python
+import starkinfra
+
+balances = starkinfra.strbalance.query()
+
+for balance in balances:
+    print(balance)
+```
+
+### Query StrNotifications
+
+A StrNotification is an operational event STR publishes to your institution: session opening and closing,
+published balances, time grid updates, participant updates and general communications. It is read only.
+
+```python
+import starkinfra
+from datetime import date
+
+notifications = starkinfra.strnotification.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    reference_date=date(2022, 1, 1),
+    types=["strOpen"],
+)
+
+for notification in notifications:
+    print(notification)
+```
+
+### Get a StrNotification
+
+Information on a notification may be retrieved by its id.
+
+```python
+import starkinfra
+
+notification = starkinfra.strnotification.get("4644337115725824")
+
+print(notification)
+```
+
+### Create a StrStatement
+
+You can request the statement of one of your treasury accounts at the BCB over a time window.
+It is created with status "created" and filled asynchronously as STR returns its chunks.
+Both ends of the window must fall on the same movement date and not be in the future; the API checks these rules and returns an error otherwise.
+The window is sent as UTC with second precision and its timezone is not converted, so pass naive datetimes in UTC or convert aware ones to UTC first.
+A string must use the +00:00 offset ("2022-01-01T23:59:59+00:00").
+This applies to a StrStatement object: a dictionary is sent as given, and the API checks its window.
+
+```python
+import starkinfra
+from datetime import datetime
+
+statement = starkinfra.strstatement.create(
+    starkinfra.StrStatement(
+        type="settlement",
+        after=datetime(2022, 1, 1, 0, 0, 0),
+        before=datetime(2022, 1, 1, 23, 59, 59),
+    )
+)
+
+print(statement)
+```
+
+**Note**: Instead of using StrStatement objects, you can also pass it in dictionary format
+
+### Query StrStatements
+
+You can query multiple statements you requested, most recent first.
+
+```python
+import starkinfra
+
+statements = starkinfra.strstatement.query(limit=10)
+
+for statement in statements:
+    print(statement)
+```
+
+### Get a StrStatement
+
+After its creation, information on a statement may be retrieved by its id.
+
+```python
+import starkinfra
+
+statement = starkinfra.strstatement.get("9902000000000001")
+
+print(statement)
+```
+
+### Get a StrStatement CSV
+
+Once the statement is in status "success", get all of its chunks concatenated into a single gzipped CSV attachment using its id.
+The SDK returns the bytes exactly as received: gzip data, or plain CSV if your HTTP client already decoded a `Content-Encoding: gzip` response.
+Check the first two bytes (`1f 8b`) before decompressing:
+
+```python
+import gzip
+import starkinfra
+
+content = starkinfra.strstatement.csv("9902000000000001")
+if content[:2] == b"\x1f\x8b":
+    content = gzip.decompress(content)
+
+with open("statement.csv", "wb") as file:
+    file.write(content)
+```
+
+### Get a StrStatement chunk
+
+The statement must be in status "success". Its chunks are numbered from 1 up to its `chunk_count`.
+To get a single chunk, run:
+
+```python
+import gzip
+import starkinfra
+
+content = starkinfra.strstatement.chunk("9902000000000001", 1)
+if content[:2] == b"\x1f\x8b":
+    content = gzip.decompress(content)
+
+with open("statement-chunk-1.csv", "wb") as file:
+    file.write(content)
+```
+
+### Create a StrInternalRequestScheduler
+
+You can register at the BCB an automatic movement of funds between your treasury accounts.
+Each institution holds a single scheduler: the API rejects the creation if one already exists, or while another is still being registered.
+For each account, send either the percentage (a string between "0" and "100") or the amount in cents, never both, and at least one of the four.
+The SDK does not check these rules, the API does. It is created with status "created" and changes only reflect on the stored object once the BCB confirms them:
+
+```python
+import starkinfra
+
+scheduler = starkinfra.strinternalrequestscheduler.create(
+    starkinfra.StrInternalRequestScheduler(
+        settlement_percentage="80",
+        electronic_amount=1000000,  # (R$ 10000.00)
+    )
+)
+
+print(scheduler)
+```
+
+**Note**: Instead of using a StrInternalRequestScheduler object, you can also pass it in dictionary format
+
+**Note**: There is no external_id. After an unknown error, query the schedulers before calling again.
+
+### Query StrInternalRequestSchedulers
+
+You can query the schedulers registered for your institution.
+
+```python
+import starkinfra
+from datetime import date
+
+schedulers = starkinfra.strinternalrequestscheduler.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["active"],
+)
+
+for scheduler in schedulers:
+    print(scheduler)
+```
+
+### Get a StrInternalRequestScheduler
+
+After its creation, information on a scheduler may be retrieved by its id.
+The API refuses the request while the scheduler is "created" or while an update is pending. Follow it through the query function and the logs meanwhile.
+
+```python
+import starkinfra
+
+scheduler = starkinfra.strinternalrequestscheduler.get("5629499534213120")
+
+print(scheduler)
+```
+
+### Update a StrInternalRequestScheduler
+
+You can change the configuration of a scheduler by its id.
+The update replaces the whole configuration of both accounts: send every field you want to keep.
+The same exclusivity applies as on creation: for each account, either the percentage or the amount, never both.
+The API refuses the update while the scheduler is "created" or while a previous update is still pending.
+
+```python
+import starkinfra
+
+scheduler = starkinfra.strinternalrequestscheduler.update(
+    "5629499534213120",
+    settlement_percentage="50",
+    electronic_amount=1000000,  # (R$ 10000.00)
+)
+
+print(scheduler)
+```
+
+**Note**: Any field you omit is removed from the scheduler, it is not merged with the current configuration. Passing None is the same as omitting the field. A scheduler read from the API returns the unused side as "" and 0: pass only the value in use for each account, never both. Calling update with no field sends an empty body: by the documented rule it would remove the configuration of both accounts, but how the API handles an update with no field is not confirmed yet, so always send the configuration you want to keep.
+
+**Note**: There is no external_id. After an unknown error, before calling again, look for an "updating" log of this scheduler (log.query with scheduler_ids) created after your call and whose snapshot carries the configuration you sent: an older "updating" log does not confirm your call. A refusal because an update is pending can mean your earlier call was accepted.
+
+**Note**: The update takes effect only after the BCB confirms it. Follow it through the logs.
+
+### Query StrInternalRequestScheduler logs
+
+You can query scheduler logs to better understand scheduler life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.strinternalrequestscheduler.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["active"],
+    scheduler_ids=["5629499534213120"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a StrInternalRequestScheduler log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.strinternalrequestscheduler.log.get("5718398139318272")
+
+print(log)
+```
+
+### Create BacenUserPermissionHolmes
+
+You can ask the BCB which permissions one or more tax ids hold.
+Each query is created with status "created" and resolved asynchronously; the answer lands in status, result and permissions:
+
+```python
+import starkinfra
+
+holmes = starkinfra.bacenuserpermissionholmes.create([
+    starkinfra.BacenUserPermissionHolmes(
+        tax_id="012.345.678-90",
+        tags=["onboarding-check-0001"],
+    )
+])
+
+for sherlock in holmes:
+    print(sherlock)
+```
+
+**Note**: Instead of using BacenUserPermissionHolmes objects, you can also pass each element in dictionary format
+
+**Note**: There is no external_id. To find a create whose answer was lost, send a tag unique to the call and query by it before calling again.
+
+### Query BacenUserPermissionHolmes
+
+You can query multiple permission queries according to filters.
+
+```python
+import starkinfra
+from datetime import date
+
+holmes = starkinfra.bacenuserpermissionholmes.query(
+    limit=10,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    status=["solved"],
+    tags=["onboarding-check-0001"],
+)
+
+for sherlock in holmes:
+    print(sherlock)
+```
+
+### Get a BacenUserPermissionHolmes
+
+After its creation, information on a permission query may be retrieved by its id.
+
+```python
+import starkinfra
+
+sherlock = starkinfra.bacenuserpermissionholmes.get("5203062548709376")
+
+print(sherlock)
+```
+
+### Query BacenUserPermissionHolmes logs
+
+You can query permission query logs to better understand their life cycles.
+
+```python
+import starkinfra
+from datetime import date
+
+logs = starkinfra.bacenuserpermissionholmes.log.query(
+    limit=50,
+    after=date(2022, 1, 1),
+    before=date(2022, 1, 2),
+    types=["solved"],
+    holmes_ids=["5203062548709376"],
+)
+
+for log in logs:
+    print(log)
+```
+
+### Get a BacenUserPermissionHolmes log
+
+You can also get a specific log by its id.
+
+```python
+import starkinfra
+
+log = starkinfra.bacenuserpermissionholmes.log.get("5718398139318272")
+
+print(log)
+```
+
+### Query StrInstitutions
+
+A StrInstitution is an institution registered as an STR participant at the BCB. It is read only.
+The route is not paginated: one call returns the matching institutions up to limit. Without limit, the API's default applies, so pass limit (up to 10000) to get the whole list.
+The list is refreshed periodically, so it is eventually consistent with the BCB.
+
+```python
+import starkinfra
+
+institutions = starkinfra.strinstitution.query(
+    limit=5000,
+    codes=["341", "237"],
+    search="itau",
+)
+
+for institution in institutions:
+    print(institution)
+```
+
 ## Ledger
 
 Ledgers are used to track the balance of a given amount by inserting LedgerTransactions to them.
@@ -4569,7 +5752,12 @@ elif "credit-note" in event.subscription:
 
 elif "business-identity" in event.subscription:
     print(event.log.identity)
+
+elif event.subscription in ("str-ted-request.in", "str-ted-request.out"):
+    print(event.log.request)
 ```
+
+Note: a subscription without a Log class keeps `event.log` as a dict.
 
 ### Query webhook events
 

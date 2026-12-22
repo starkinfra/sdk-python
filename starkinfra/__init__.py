@@ -181,6 +181,52 @@ from .cardmethod.__cardmethod import CardMethod
 from . import publickey
 from .publickey.__publickey import PublicKey
 
+# STR
+from . import strtedrequest
+from .strtedrequest.__strtedrequest import StrTedRequest
+
+from . import strtedreversal
+from .strtedreversal.__strtedreversal import StrTedReversal
+
+from . import strinternalrequest
+from .strinternalrequest.__strinternalrequest import StrInternalRequest
+
+from . import strexternalrequest
+from .strexternalrequest.__strexternalrequest import StrExternalRequest
+
+from . import strinstitutionrequest
+from .strinstitutionrequest.__strinstitutionrequest import StrInstitutionRequest
+
+from . import strinstitutionreversal
+from .strinstitutionreversal.__strinstitutionreversal import StrInstitutionReversal
+
+from . import strjudicialrequest
+from .strjudicialrequest.__strjudicialrequest import StrJudicialRequest
+
+from . import strbacenpayment
+from .strbacenpayment.__strbacenpayment import StrBacenPayment
+
+from . import strbacenpaymentrequest
+from .strbacenpaymentrequest.__strbacenpaymentrequest import StrBacenPaymentRequest
+
+from . import strbalance
+from .strbalance.__strbalance import StrBalance
+
+from . import strnotification
+from .strnotification.__strnotification import StrNotification
+
+from . import strstatement
+from .strstatement.__strstatement import StrStatement
+
+from . import strinternalrequestscheduler
+from .strinternalrequestscheduler.__strinternalrequestscheduler import StrInternalRequestScheduler
+
+from . import bacenuserpermissionholmes
+from .bacenuserpermissionholmes.__bacenuserpermissionholmes import BacenUserPermissionHolmes
+
+from . import strinstitution
+from .strinstitution.__strinstitution import StrInstitution
+
 from . import webhook
 from .webhook.__webhook import Webhook
 

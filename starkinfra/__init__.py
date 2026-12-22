@@ -4,7 +4,7 @@ timeout = 15
 user = None
 request_methods_prefix = "Joker"
 
-from starkcore import Project, Organization, key, error
+from starkcore import Project, Organization, ApiClient, key, error
 
 from . import event
 from .event.__event import Event

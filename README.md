@@ -4163,6 +4163,7 @@ It is created with status "created" and filled asynchronously as STR returns its
 Both ends of the window must fall on the same movement date and not be in the future; the API checks these rules and returns an error otherwise.
 The window is sent as UTC with second precision and its timezone is not converted, so pass naive datetimes in UTC or convert aware ones to UTC first.
 A string must use the +00:00 offset ("2022-01-01T23:59:59+00:00").
+This applies to a StrStatement object: a dictionary is sent as given, and the API checks its window.
 
 ```python
 import starkinfra

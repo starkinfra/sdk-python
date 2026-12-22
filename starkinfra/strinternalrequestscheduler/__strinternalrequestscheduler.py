@@ -52,7 +52,6 @@ def create(scheduler, user=None):
     Each institution holds a single scheduler. The API rejects the call if one already exists or is still being registered.
     There is no external_id: after an unknown error, query the schedulers before calling again.
     Once it exists, use update to change it.
-    Only the four creation fields are sent: a scheduler read from the API can be passed back, and its return-only fields are dropped.
     ## Parameters (required):
     - scheduler [StrInternalRequestScheduler object or dictionary]: StrInternalRequestScheduler object to be created in the API.
     ## Parameters (optional):
@@ -60,14 +59,6 @@ def create(scheduler, user=None):
     ## Return:
     - StrInternalRequestScheduler object with updated attributes
     """
-    scheduler = StrInternalRequestScheduler(**scheduler) if isinstance(scheduler, dict) else scheduler
-    # rebuilt from its creation fields so return-only fields are not sent
-    scheduler = StrInternalRequestScheduler(
-        settlement_percentage=scheduler.settlement_percentage,
-        settlement_amount=scheduler.settlement_amount,
-        electronic_percentage=scheduler.electronic_percentage,
-        electronic_amount=scheduler.electronic_amount,
-    )
     return rest.post_single(resource=_resource, entity=scheduler, user=user)
 
 

@@ -89,28 +89,51 @@ class TestStrStatementCreate(TestCase):
         })
         self.assertIsInstance(created, StrStatement)
 
-    def test_create_sends_only_the_request_fields_of_a_fetched_statement(self):
+    def test_create_sends_the_statement_as_given(self):
+        # like pixstatement.create, the SDK filters no field: the API decides on return-only and unknown ones
         with patch("starkcore.utils.rest.get", return_value=fakeResponse(fixture(slug, "GET /v2/str-statement/:id"))):
             fetched = starkinfra.strstatement.get("9902000000000001", user=self.user)
-        fetchedDictionary = {
-            "type": "settlement",
-            "after": "2022-01-01T00:00:00+00:00",
-            "before": "2022-01-01T23:59:59+00:00",
-            "id": "9902000000000001",
-            "status": "success",
-            "initial_balance": 199998765432,
-            "chunk_count": 3,
-        }
-        for name, statement in (("object", fetched), ("dictionary", fetchedDictionary)):
-            with self.subTest(statement=name):
+        cases = [
+            ("fetched statement", fetched, {
+                "type": "settlement",
+                "after": "2022-01-01T00:00:00+00:00",
+                "before": "2022-01-01T23:59:59+00:00",
+                "id": "9902000000000001",
+                "status": "success",
+                "initialBalance": 199998765432,
+                "finalBalance": 200003838226,
+                "transactionCount": 1428,
+                "chunkCount": 3,
+                "created": "2022-01-01T00:00:00+00:00",
+                "updated": "2022-01-01T00:00:02+00:00",
+            }),
+            ("dictionary with an unknown key", {
+                "type": "settlement",
+                "after": "2022-01-01T00:00:00+00:00",
+                "before": "2022-01-01T23:59:59+00:00",
+                "unknown_key": 1,
+            }, {
+                "type": "settlement",
+                "after": "2022-01-01T00:00:00+00:00",
+                "before": "2022-01-01T23:59:59+00:00",
+                "unknownKey": 1,
+            }),
+            ("dictionary window", {
+                "type": "settlement",
+                "after": "2022-01-01T00:00:00.000000+00:00",
+                "before": "2022-01-01T23:59:59-03:00",
+            }, {
+                "type": "settlement",
+                "after": "2022-01-01T00:00:00.000000+00:00",
+                "before": "2022-01-01T23:59:59-03:00",
+            }),
+        ]
+        for name, statement, body in cases:
+            with self.subTest(case=name):
                 response = fakeResponse(fixture(slug, "POST /v2/str-statement"))
                 with patch("starkcore.utils.rest.post", return_value=response) as sent:
                     starkinfra.strstatement.create(statement, user=self.user)
-                self.assertEqual(loads(sent.call_args.kwargs["data"]), {
-                    "type": "settlement",
-                    "after": "2022-01-01T00:00:00+00:00",
-                    "before": "2022-01-01T23:59:59+00:00",
-                })
+                self.assertEqual(loads(sent.call_args.kwargs["data"]), body)
         self.assertEqual(fetched.id, "9902000000000001")
         self.assertEqual(fetched.status, "success")
 

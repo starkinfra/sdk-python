@@ -49,17 +49,13 @@ def create(statement, user=None):
     """# Create a StrStatement
     Ask STR for the statement of one treasury account over a time window.
     The API checks the window and returns an error when it is missing, is not on a single movement date or is in the future.
-    Only type, after and before are sent: a statement read from the API can be passed back, and its return-only fields are dropped.
     ## Parameters (required):
-    - statement [StrStatement object or dictionary]: StrStatement object (type, after, before) to be created in the API.
+    - statement [StrStatement object or dictionary]: StrStatement object (type, after, before) to be created in the API. A dictionary's string after and before are sent as given: they skip the +00:00 offset and second precision checks of a StrStatement object.
     ## Parameters (optional):
     - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkinfra.user was set before function call.
     ## Return:
     - StrStatement object with updated attributes
     """
-    statement = StrStatement(**statement) if isinstance(statement, dict) else statement
-    # rebuilt from its creation fields so return-only fields are not sent
-    statement = StrStatement(type=statement.type, after=statement.after, before=statement.before)
     return rest.post_single(resource=_resource, entity=statement, user=user)
 
 

@@ -1,5 +1,5 @@
 from ..utils import rest
-from starkcore.utils.api import from_api_json, endpoint
+from starkcore.utils.api import from_api_json, api_json, endpoint
 from starkcore.utils.resource import Resource
 from starkcore.utils.checks import check_datetime
 
@@ -54,8 +54,7 @@ def create(message, expand=None, user=None):
     ## Return:
     - list with the user's AiMessage and the agent's AiMessage
     """
-    payload = {"chatId": message.chat_id, "text": message.text, "model": message.model}
-    response = rest.post_raw(path=endpoint(_resource), payload=payload, query={"expand": expand}, user=user)
+    response = rest.post_raw(path=endpoint(_resource), payload=api_json(message), query={"expand": expand}, user=user)
     content = response.json()
     messages = [from_api_json(_resource, entity) for entity in content["messages"]]
     for entity in messages:
